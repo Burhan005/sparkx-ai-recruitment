@@ -37,7 +37,7 @@ def ensure_organization(
     # Derive sensible defaults
     if not name:
         if org_id == "org-sparkx-default":
-            name = "SparkX Technologies"
+            name = "Spark Business Solutions"
         elif org_id == "org-alpha":
             name = "Organization Alpha"
         elif org_id == "org-beta":

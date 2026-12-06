@@ -412,7 +412,7 @@ export const BUSINESS_SCENARIOS = [
       {
         speaker: 'Buyer (VP People)',
         tag: 'Prospect',
-        text: '"We love SparkX, but our CFO froze all software and tool discretionary spend until Q4."',
+        text: '"We love Spark Business Solutions, but our CFO froze all software and tool discretionary spend until Q4."',
       },
       {
         speaker: 'Candidate (Account Executive)',

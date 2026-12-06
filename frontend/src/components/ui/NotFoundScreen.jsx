@@ -9,7 +9,7 @@ import { Compass, Home, ArrowLeft, Briefcase, LayoutDashboard, WifiOff, RefreshC
  * Provides clear recovery options without technical blame:
  * - Checks network online status (so network drop isn't confused with missing route)
  * - Offers contextual return options tailored to the user's role (Recruiter vs Candidate vs Guest)
- * - Preserves light/dark theme consistency with warm ARETE tokens
+ * - Preserves light/dark theme consistency with warm Spark Business Solutions tokens
  */
 export default function NotFoundScreen() {
   const navigate = useNavigate();

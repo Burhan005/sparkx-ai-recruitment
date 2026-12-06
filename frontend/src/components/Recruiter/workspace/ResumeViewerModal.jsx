@@ -48,7 +48,7 @@ export default function ResumeViewerModal({ candidate, isOpen, onClose }) {
     const integScore = candidate?.integrityScore ?? candidate?.integrity_score;
 
     return `================================================================================
-CANDIDATE APPLICATION DOSSIER (AUTHENTIC EVIDENCE)
+CANDIDATE APPLICATION PROFILE
 ================================================================================
 Name        : ${candidateName}
 Email       : ${candidate?.email || 'Not provided'}
@@ -75,7 +75,7 @@ ${skillsList.length > 0 ? `* Skills : ${skillsList.join(', ')}` : '* Skills : No
 * Status     : Application Record
 
 --------------------------------------------------------------------------------
-4. VERIFIED EVALUATION TELEMETRY
+4. EVALUATION SCORES
 --------------------------------------------------------------------------------
 * Technical Score      : ${techScore != null ? `${techScore}%` : 'Pending'}
 * Problem Solving Score: ${probScore != null ? `${probScore}%` : 'Pending'}
@@ -125,7 +125,7 @@ ${skillsList.length > 0 ? `* Skills : ${skillsList.join(', ')}` : '* Skills : No
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100 truncate">
-                  {candidateName}’s Resume & Dossier
+                  {candidateName}’s Resume & Profile
                 </h2>
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                   Verified Candidate
@@ -153,7 +153,7 @@ ${skillsList.length > 0 ? `* Skills : ${skillsList.join(', ')}` : '* Skills : No
               type="button"
               onClick={handleDownloadPDF}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white shadow-sm shadow-brand-500/20 flex items-center gap-1.5 transition"
-              title="Download Executive Resume & Candidate Dossier as PDF"
+              title="Download Resume & Candidate Profile as PDF"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
@@ -196,7 +196,7 @@ ${skillsList.length > 0 ? `* Skills : ${skillsList.join(', ')}` : '* Skills : No
         <div className="p-3 px-5 bg-stone-50 dark:bg-[#14110F] border-t border-[#E8E4DF] dark:border-[#2A2520] flex items-center justify-between text-xs text-stone-500 shrink-0">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            <span>Authoritative record synced from candidate submission</span>
+            <span>Synced from candidate application</span>
           </div>
           <button
             type="button"

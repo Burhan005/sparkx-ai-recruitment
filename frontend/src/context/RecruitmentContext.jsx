@@ -299,7 +299,7 @@ export function RecruitmentProvider({ children }) {
     setDbError(null);
     try {
       const health = await api.checkHealth();
-      if (!health) throw new Error('Cannot reach backend at http://localhost:8000');
+      if (!health) throw new Error('Cannot reach the backend server');
 
       setIsDbConnected(true);
       const activeRole = roleOverride || userRole;
@@ -638,7 +638,7 @@ export function RecruitmentProvider({ children }) {
     const localCand = {
       id: `cand-${Date.now()}`,
       jobId: targetJob.id,
-      companyName: targetJob.companyName || 'SparkX Technologies',
+      companyName: targetJob.companyName || 'Spark Business Solutions',
       name, email,
       phone: phone || '+91 98000 00000',
       appliedDate: new Date().toISOString().split('T')[0],

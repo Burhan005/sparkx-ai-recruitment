@@ -133,7 +133,7 @@ export default function RecruiterAvailabilityManager({ activeJobId = null }) {
             Recruiter Availability & Bookings
           </h2>
           <p className="text-xs text-[#7A6B63] dark:text-[#A89A90]">
-            Define your working interview hours and blocked periods. ARETE derives collision-free slots for candidates.
+            Define your working interview hours and blocked periods. Spark Business Solutions derives collision-free slots for candidates.
           </p>
         </div>
 

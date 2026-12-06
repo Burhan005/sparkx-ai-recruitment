@@ -157,7 +157,7 @@ export default function PublicNavbar() {
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="flex items-center justify-between h-16 sm:h-18">
           
-          {/* ── Left: ARETE Brand Identity & Keystone Emblem ── */}
+          {/* ── Left: Spark Business Solutions Brand Identity & Keystone Emblem ── */}
           <div 
             onClick={() => {
               if (location.pathname !== '/' && location.pathname !== '/home') {

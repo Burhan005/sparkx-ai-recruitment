@@ -139,7 +139,7 @@ export default function AIConfigModal({ isOpen, onClose, onConfigUpdated }) {
               <div className="flex items-center space-x-2">
                 <span className={`w-2 h-2 rounded-full ${aiStatus.active ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                 <span className="text-xs font-bold uppercase tracking-wider">
-                  {aiStatus.active ? 'Active LLM Connected' : 'Local Deterministic Engine'}
+                  {aiStatus.active ? 'Active LLM Connected' : 'Built-in Local Engine'}
                 </span>
               </div>
               <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">

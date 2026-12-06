@@ -201,7 +201,7 @@ export default function MyApplications() {
                         <div className="flex flex-wrap items-center gap-2 text-xs">
                           <span className="font-semibold text-stone-700 dark:text-stone-300 flex items-center space-x-1.5">
                             <Building2 className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
-                            <span>{app.companyName || 'ARETE Partner'}</span>
+                            <span>{app.companyName || 'Spark Business Solutions Partner'}</span>
                           </span>
                           <span className="text-stone-400 dark:text-stone-600">•</span>
                           <span className="text-stone-500 dark:text-stone-400">{app.department}</span>

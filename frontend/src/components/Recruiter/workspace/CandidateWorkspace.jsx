@@ -93,10 +93,12 @@ export default function CandidateWorkspace({
     return candidates.findIndex(c => String(c.id) === String(currentCandidate.id));
   }, [candidates, currentCandidate]);
 
+  const jobById = useMemo(() => new Map(jobs.map(j => [String(j.id), j])), [jobs]);
+
   const activeJob = useMemo(() => {
     if (!currentCandidate) return null;
-    return jobs.find(j => String(j.id) === String(currentCandidate.jobId || currentCandidate.job_id)) || null;
-  }, [jobs, currentCandidate]);
+    return jobById.get(String(currentCandidate.jobId || currentCandidate.job_id)) || null;
+  }, [jobById, currentCandidate]);
 
   // Cohort candidates for active requisition
   const cohortCandidates = useMemo(() => {
@@ -231,14 +233,14 @@ export default function CandidateWorkspace({
   }
 
   const tabs = [
-    { id: 'overview',   label: 'Dossier',           icon: FileText },
+    { id: 'overview',   label: 'Overview',          icon: FileText },
     { id: 'assessment', label: 'Assessment Code',    icon: Code2 },
     { id: 'interview',  label: 'Interview Speech',   icon: MessageSquare },
     { id: 'skills',     label: 'Skill Intelligence', icon: Sparkles },
     { id: 'scorecard',  label: 'Scorecard',          icon: Award },
-    { id: 'integrity',  label: 'Integrity Telemetry',icon: ShieldCheck },
+    { id: 'integrity',  label: 'Proctoring',        icon: ShieldCheck },
     { id: 'decision',   label: 'Hiring Decision',    icon: CheckCircle2 },
-    { id: 'timeline',   label: 'Audit Ledger',       icon: History },
+    { id: 'timeline',   label: 'Timeline',          icon: History },
   ];
 
   return (
@@ -320,7 +322,7 @@ export default function CandidateWorkspace({
                   <div className="min-w-0 flex-1 truncate pr-1">
                     <div className="text-xs font-bold truncate leading-snug text-[#1C130E] dark:text-[#FAF6F0]">{cand.name}</div>
                     <div className="text-[11px] text-[#A89F91] dark:text-[#8C7E72] truncate">
-                      {cand.jobTitle || jobs.find(j => String(j.id) === String(cand.job_id || cand.jobId))?.title || 'Applied Position'}
+                      {cand.jobTitle || jobById.get(String(cand.job_id || cand.jobId))?.title || 'Applied Position'}
                     </div>
                   </div>
                   <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border font-bold shrink-0 ${scoreBadgeColor}`}>

@@ -26,8 +26,8 @@ export default function SignOutModal() {
 
   if (!isLogoutModalOpen) return null;
 
-  const displayName = currentUser?.name || (userRole === 'recruiter' ? 'ARETE Recruiter' : 'Candidate');
-  const displayEmail = currentUser?.email || (userRole === 'recruiter' ? 'recruiter@arete.ai' : 'candidate@arete.ai');
+  const displayName = currentUser?.name || (userRole === 'recruiter' ? 'Spark Business Solutions Recruiter' : 'Candidate');
+  const displayEmail = currentUser?.email || (userRole === 'recruiter' ? 'sparkbusinesssolution63@gmail.com' : 'candidate@sparkbusinesssolutions.com');
 
   return (
     <div
@@ -61,7 +61,7 @@ export default function SignOutModal() {
               id="signout-modal-title"
               className="text-lg font-bold text-stone-900 dark:text-stone-100 font-display tracking-tight"
             >
-              Sign out of ARETE?
+              Sign out of Spark Business Solutions?
             </h3>
             <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5 leading-relaxed">
               Are you sure you want to log out? You will need to sign back in to access your dashboard.

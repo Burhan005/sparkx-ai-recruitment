@@ -24,6 +24,7 @@ import {
   Lock, 
   Globe, 
   Mail, 
+  Phone,
   Building2, 
   Layers, 
   ChevronRight,
@@ -84,6 +85,7 @@ export default function LandingPage() {
   }, [handleRetryDbSync]);
   const { smoothNavigate } = useSmoothNavigate();
   const [selectedFeature, setSelectedFeature] = useState(null);
+  const [selectedLegal, setSelectedLegal] = useState(null);
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactForm, setContactForm] = useState({ name: '', email: '', company: '', message: '' });
   const [scrollY, setScrollY] = useState(0);
@@ -158,7 +160,7 @@ export default function LandingPage() {
         'Face Presence & Head Pose: Local browser-based model verifying candidate presence without streaming raw video externally',
         'Focus & Tab Blurs: Real-time logging of window blur, secondary tab focus, and external clipboard copy-paste events',
         'Acoustic Anomaly Detection: Detects secondary voices and ambient acoustic shifts in the examination space',
-        'Recruiter Telemetry HUD: Real-time integrity score (0-100%) visible directly on candidate dossiers with chronological incident logs',
+        'Integrity Score: Real-time 0-100% integrity score on every candidate profile with timestamped event logs',
         'Fairness & EEOC Compliance: Flags provide auditable evidence for human review without biased automated disqualifications'
       ],
       primaryAction: { label: 'View Recruiter Workspace', path: '/recruiter' },
@@ -173,7 +175,7 @@ export default function LandingPage() {
       capabilities: [
         'HackerRank for Work REST API: Dynamic test creation, candidate invitation links, and automated percentile synchronization',
         'LeetCode Verified Links: Tracked challenge sessions with recruiter verification and solution review',
-        'CodeSignal Enterprise: Direct score import into ARETE candidate evidence timelines',
+        'CodeSignal Enterprise: Direct score import into Spark Business Solutions candidate evidence timelines',
         'Judge0 Cloud/Self-Hosted Engine: 50+ programming language compilers on-demand with Docker isolation',
         'Centralized Evidence Dossier: All external test submissions stored alongside interview notes and resume benchmarks'
       ],
@@ -181,7 +183,7 @@ export default function LandingPage() {
       secondaryAction: { label: 'View Candidate Pipeline', path: '/recruiter' }
     },
     copilot: {
-      title: 'ARETE AI Copilot',
+      title: 'Spark Business Solutions AI Copilot',
       badge: 'Gemini 2.5 • xAI Grok • Multi-Model Orchestration',
       color: 'amber',
       icon: Cpu,
@@ -189,7 +191,7 @@ export default function LandingPage() {
       capabilities: [
         'Natural Language Pipeline Queries: Ask complex cross-candidate questions like "Who has the best system design score in backend?"',
         'Dynamic Question Generation: Synthesizes tailored technical questions aligned with specific candidate resume weaknesses',
-        'Multi-Model Fallback: Seamless switching between Gemini Pro, Grok, and offline deterministic semantic search',
+        'Multi-Model Support: Seamless switching between Gemini, Grok, and built-in local search',
         'Zero Data Retention: Candidate PII is scrubbed before LLM processing in accordance with enterprise confidentiality standards',
         'Decision Memos: Formulates structured, evidence-backed hiring summaries for committee review'
       ],
@@ -376,7 +378,7 @@ export default function LandingPage() {
               className={`text-sm sm:text-base md:text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto leading-relaxed ${prefersReduced ? '' : 'animate-fade-in-up'}`} 
               style={prefersReduced ? {} : { animationDelay: '180ms' }}
             >
-              ARETE replaces stressful guesswork with verifiable skill telemetry, real-time code execution, transparent candidate feedback, and auditable hiring committee workflows for definitive decisions.
+              Spark Business Solutions replaces guesswork with live coding assessments, structured interviews, transparent candidate feedback, and clear hiring workflows.
             </p>
 
             {/* CTAs */}
@@ -519,13 +521,13 @@ export default function LandingPage() {
               
               <div className="max-w-2xl space-y-3">
                 <span className="text-xs font-bold font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400">
-                  About ARETE Platform
+                  About Spark Business Solutions Platform
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100 font-display">
                   Engineered for Objective, Evidence-Driven Talent Intelligence
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Traditional hiring relies on subjective resume filtering and disconnected interview notes. ARETE transforms technical and organizational recruitment into an empirical, auditable science.
+                  Traditional hiring relies on manual resume screening and scattered interview notes. Spark Business Solutions brings structured assessments, live coding, and organized candidate tracking into one place.
                 </p>
               </div>
 
@@ -544,7 +546,7 @@ export default function LandingPage() {
                     Human-in-the-Loop
                   </h3>
                   <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                    AI engines formulate telemetry, evaluate code correctness, and flag anomalies; recruitment directors maintain full oversight and make definitive hiring commitments.
+                    Automated tools grade code, track session integrity, and summarize interviews, while your hiring team stays in complete control of every decision.
                   </p>
                 </div>
 
@@ -651,7 +653,7 @@ export default function LandingPage() {
                     </div>
                     <h3 className="text-base font-bold text-stone-900 dark:text-stone-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Live AI Proctoring Monitor</h3>
                     <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                      Computer-vision driven anti-cheating HUD that streams biometric telemetry, anomaly triggers, face presence verification, and browser focus logs.
+                      Camera and browser-focus monitoring that detects tab switches, face presence, and session anomalies during assessments.
                     </p>
                   </div>
                   <div className="pt-2 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 opacity-80 group-hover:opacity-100 transition-all duration-200">
@@ -701,9 +703,9 @@ export default function LandingPage() {
                     <div className="w-11 h-11 rounded-xl bg-amber-500/10 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-xs shadow-amber-500/20 group-hover:scale-110 group-hover:bg-amber-500/20 transition-all duration-300">
                       <Cpu className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">ARETE AI Copilot</h3>
+                    <h3 className="text-base font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Spark Business Solutions AI Copilot</h3>
                     <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                      Global recruitment intelligence assistant powered by Gemini, xAI Grok, or offline deterministic NLP to query candidate records and compensation data.
+                      Built-in recruitment assistant powered by Gemini, Grok, or local search to query candidate records and compensation data.
                     </p>
                   </div>
                   <div className="pt-2 flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 group-hover:text-amber-700 dark:group-hover:text-amber-300 opacity-80 group-hover:opacity-100 transition-all duration-200">
@@ -838,7 +840,7 @@ export default function LandingPage() {
                 </div>
                 <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Resume & Screening</h4>
                 <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                  Candidates upload resumes. ARETE auto-extracts technical competencies and computes fuzzy skill alignment rankings.
+                  Candidates upload resumes. Spark Business Solutions auto-extracts technical competencies and computes fuzzy skill alignment rankings.
                 </p>
               </div>
 
@@ -854,7 +856,7 @@ export default function LandingPage() {
                 </div>
                 <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Proctored Assessment</h4>
                 <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                  Candidate writes code in our isolated sandbox or joins an adaptive AI interview room under real-time proctoring telemetry.
+                  Candidates complete coding challenges in a sandboxed editor or join an AI-guided interview with live proctoring.
                 </p>
               </div>
 
@@ -894,21 +896,29 @@ export default function LandingPage() {
                 Request an Enterprise Walkthrough
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                Interested in deploying ARETE across your engineering and talent teams? Reach out to schedule a live product demonstration.
+                Interested in deploying Spark Business Solutions across your engineering and talent teams? Reach out to schedule a live product demonstration.
               </p>
 
               <div className="space-y-3 pt-2 text-xs text-stone-700 dark:text-stone-300">
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-                  <span>support@arete.ai</span>
+                  <a href="mailto:sparkbusinesssolution63@gmail.com" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                    sparkbusinesssolution63@gmail.com
+                  </a>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                  <a href="tel:6354598372" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                    +91 6354598372
+                  </a>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Building2 className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-                  <span>ARETE Technologies Inc.</span>
+                  <span>Spark Business Solutions</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Database className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-                  <span>SOC2 Type II • EEOC Compliant Protocol</span>
+                  <span>Role-Based Access • Full Audit Trail</span>
                 </div>
               </div>
             </div>
@@ -1001,69 +1011,26 @@ export default function LandingPage() {
             <div className="lg:col-span-2 space-y-4">
               <AreteLogo
                 size="md"
-                badge="AI OS"
-                subtitle="Autonomous Talent & Recruitment Intelligence"
+                subtitle="CONNECTING TALENT | DRIVING SUCCESS"
               />
 
               <p className="text-xs text-stone-600 dark:text-stone-400 max-w-sm leading-relaxed">
-                Empirical hiring powered by verifiable skill telemetry, zero-bias committee scoring, multi-language sandbox execution, and structured evaluation governance.
+                Modern hiring powered by live coding assessments, structured interviews, skill matching, and organized team workflows.
               </p>
 
-              {/* Live Platform Telemetry Pill */}
-              <div 
-                role="status"
-                tabIndex={0}
-                aria-live="polite"
-                aria-busy={isCheckingDb}
-                aria-label={
-                  isCheckingDb 
-                    ? "Checking Database Connectivity"
-                    : isDbConnected 
-                      ? "Platform Operational: Live PostgreSQL Database Ledger Connected"
-                      : "Database Offline: PostgreSQL Ledger Disconnected"
-                }
-                onClick={handleRetryDbSync}
-                onKeyDown={handleKeyDownDbSync}
-                title={
-                  isCheckingDb
-                    ? "Checking connectivity with backend ledger..."
-                    : dbError 
-                      ? `${dbError} (Click or press Enter to retry)` 
-                      : isDbConnected 
-                        ? "Live PostgreSQL ledger connected (Click or press Enter to sync)" 
-                        : "Click or press Enter to check database connectivity"
-                }
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#2B201A] border border-[#E8DFD8] dark:border-[#423229] shadow-2xs text-[11px] cursor-pointer hover:border-stone-400 dark:hover:border-stone-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 dark:focus-visible:ring-stone-500 transition-colors"
-              >
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                    isCheckingDb
-                      ? 'animate-pulse bg-amber-400'
-                      : isDbConnected
-                        ? 'animate-ping bg-emerald-400'
-                        : 'animate-ping bg-rose-400'
-                  }`} />
-                  <span className={`relative inline-flex rounded-full h-2 w-2 ${
-                    isCheckingDb
-                      ? 'bg-amber-500'
-                      : isDbConnected
-                        ? 'bg-emerald-500'
-                        : 'bg-rose-500'
-                  }`} />
-                </span>
-                <span className={`font-medium ${
-                  isCheckingDb
-                    ? 'text-stone-700 dark:text-stone-300'
-                    : isDbConnected
-                      ? 'text-stone-800 dark:text-stone-200'
-                      : 'text-rose-700 dark:text-rose-400'
-                }`}>
-                  {isCheckingDb
-                    ? 'Checking Connectivity • Verifying Database Ledger...'
-                    : isDbConnected
-                      ? 'Platform Operational • Live PostgreSQL Database Ledger'
-                      : 'Database Offline • Ledger Disconnected'}
-                </span>
+              <div className="space-y-1.5 pt-1 text-xs text-stone-600 dark:text-stone-400">
+                <div className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
+                  <a href="mailto:sparkbusinesssolution63@gmail.com" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                    sparkbusinesssolution63@gmail.com
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 shrink-0" />
+                  <a href="tel:6354598372" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                    +91 6354598372
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -1142,7 +1109,7 @@ export default function LandingPage() {
               </ul>
             </div>
 
-            {/* Col 4: Trust & Compliance */}
+            {/* Col 4: Trust & Security */}
             <div className="space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-stone-200 font-mono">
                 Trust & Security
@@ -1150,19 +1117,19 @@ export default function LandingPage() {
               <ul className="space-y-2 text-xs">
                 <li className="flex items-center gap-1.5 text-stone-600 dark:text-stone-400">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>EEOC Zero-Bias Audits</span>
+                  <span>Structured Hiring Rubrics</span>
                 </li>
                 <li className="flex items-center gap-1.5 text-stone-600 dark:text-stone-400">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>SOC2 Type II Certified</span>
+                  <span>Encrypted Data & Auth</span>
                 </li>
                 <li className="flex items-center gap-1.5 text-stone-600 dark:text-stone-400">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>Candidate PII Scrubbing</span>
+                  <span>Privacy-First Candidate Data</span>
                 </li>
                 <li className="flex items-center gap-1.5 text-stone-600 dark:text-stone-400">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>Immutable Audit Ledger</span>
+                  <span>Complete Activity History</span>
                 </li>
               </ul>
             </div>
@@ -1172,16 +1139,14 @@ export default function LandingPage() {
           {/* Sub-Bar: Copyright & Legal */}
           <div className="pt-8 border-t border-[#E8DFD8] dark:border-[#382A22] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500 dark:text-stone-400">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-semibold text-stone-700 dark:text-stone-300">© 2026 ARETE Technologies Inc.</span>
+              <span className="font-semibold text-stone-700 dark:text-stone-300">© 2026 Spark Business Solutions</span>
               <span>•</span>
-              <span className="text-stone-500 dark:text-stone-400">Where Talent Meets Intelligence</span>
-              <span>•</span>
-              <span className="text-emerald-700 dark:text-emerald-400 font-medium">SOC2 Type II & EEOC Certified</span>
+              <span className="text-stone-500 dark:text-stone-400">Connecting Talent | Driving Success</span>
             </div>
-            <div className="flex flex-wrap items-center gap-6 font-medium">
-              <span className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">Privacy Framework</span>
-              <span className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">Terms of Service</span>
-              <span className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">Security Ledger</span>
+            <div className="flex flex-wrap items-center gap-6 font-medium pr-12 sm:pr-0">
+              <button type="button" onClick={() => setSelectedLegal('privacy')} className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">Privacy Policy</button>
+              <button type="button" onClick={() => setSelectedLegal('terms')} className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">Terms of Service</button>
+              <button type="button" onClick={() => setSelectedLegal('security')} className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">Security</button>
             </div>
           </div>
 
@@ -1302,6 +1267,91 @@ export default function LandingPage() {
                 </div>
               </div>
 
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ── Legal & Policy Modal ── */}
+      {selectedLegal && (() => {
+        const LEGAL_DOCS = {
+          privacy: {
+            title: 'Privacy Policy',
+            updated: 'Effective 2026 • Spark Business Solutions',
+            points: [
+              'We collect only the information needed for recruitment, job applications, assessments, and interview scheduling (such as your name, email, phone number, resume, and assessment submissions).',
+              'Candidate profiles and assessment results are accessible only to authorized recruiters within the hiring organization.',
+              'We never sell or rent candidate personal information to third parties.',
+              'For data access, correction, or deletion requests, contact sparkbusinesssolution63@gmail.com or call +91 6354598372.',
+            ],
+          },
+          terms: {
+            title: 'Terms of Service',
+            updated: 'Effective 2026 • Spark Business Solutions',
+            points: [
+              'By creating an account or submitting an application on Spark Business Solutions, you agree to provide accurate profile and resume information.',
+              'Assessments and interviews must be completed independently without unauthorized assistance or automated tools.',
+              'Recruiters are responsible for using candidate data solely for legitimate hiring and evaluation purposes.',
+              'For questions regarding these terms, reach out to sparkbusinesssolution63@gmail.com.',
+            ],
+          },
+          security: {
+            title: 'Security Practices',
+            updated: 'Effective 2026 • Spark Business Solutions',
+            points: [
+              'Passwords are hashed with bcrypt and authenticated sessions use signed tokens with expiration and revocation checks.',
+              'Role-based access control separates candidate and recruiter permissions across all API endpoints.',
+              'Coding assessments execute in isolated sandboxes with strict timeouts and no access to application secrets.',
+              'To report a security issue, email sparkbusinesssolution63@gmail.com or call +91 6354598372.',
+            ],
+          },
+        };
+        const doc = LEGAL_DOCS[selectedLegal];
+        if (!doc) return null;
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-stone-950/60 backdrop-blur-md animate-fade-in"
+            onClick={() => setSelectedLegal(null)}
+          >
+            <div
+              className="relative w-full max-w-lg bg-white dark:bg-[#161311] border border-stone-200 dark:border-stone-800 rounded-3xl shadow-2xl p-6 sm:p-8 animate-modal-enter space-y-5 max-h-[85vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                    {doc.updated}
+                  </span>
+                  <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100 font-display mt-1">
+                    {doc.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedLegal(null)}
+                  className="p-2 rounded-xl text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <ul className="space-y-3 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                {doc.points.map((pt, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setSelectedLegal(null)}
+                  className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
         );

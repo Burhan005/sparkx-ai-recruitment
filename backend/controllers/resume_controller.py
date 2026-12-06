@@ -1,5 +1,5 @@
 """
-Authoritative Resume Controller for ARETE AI Resume Studio.
+Authoritative Resume Controller for Spark Business Solutions AI Resume Studio.
 Handles real database persistence, candidate ownership enforcement,
 version history tracking, profile synchronization, and grounded AI assistance.
 Zero mock data, zero hardcoded content.
@@ -423,7 +423,7 @@ class ResumeController:
                 "audit_findings": findings,
                 "grounded_source": "Deterministic Resume Verification Audit",
                 "is_live_llm": False,
-                "provider": "ARETE Deterministic Auditor"
+                "provider": "Spark Business Solutions Deterministic Auditor"
             }, None, 200
 
         # 2. Action: Suggest Keywords from Real Job
@@ -450,7 +450,7 @@ class ResumeController:
                 "Extract 4-6 high-impact technical keywords directly from the job description that the candidate could highlight if they possess relevant experience.\n"
                 "Output JSON: {\"recommended_keywords\": [\"keyword1\", \"keyword2\"], \"reasoning\": \"explanation\"}"
             )
-            raw = call_llm(prompt, system_instruction="You are ARETE Keyword Intelligence. Return JSON only.")
+            raw = call_llm(prompt, system_instruction="You are Spark Business Solutions Keyword Intelligence. Return JSON only.")
             parsed = parse_llm_json(raw) or {}
             recommended = parsed.get("recommended_keywords", missing[:5])
 
@@ -504,7 +504,7 @@ class ResumeController:
                     "reasoning": "Generated using verified candidate profile skills without external fabrication.",
                     "grounded_source": "Candidate Profile & Verified Skills",
                     "is_live_llm": False,
-                    "provider": "ARETE Grounded Engine"
+                    "provider": "Spark Business Solutions Grounded Engine"
                 }, None, 200
 
             return {
@@ -536,7 +536,7 @@ class ResumeController:
                 "  \"reasoning\": \"...\"\n"
                 "}"
             )
-            raw = call_llm(prompt, system_instruction="You are ARETE Bullet Optimizer. Preserve facts strictly. Return JSON only.")
+            raw = call_llm(prompt, system_instruction="You are Spark Business Solutions Bullet Optimizer. Preserve facts strictly. Return JSON only.")
             parsed = parse_llm_json(raw)
             if not parsed or "enhanced_bullet" not in parsed:
                 # Deterministic verb strengthening
@@ -555,7 +555,7 @@ class ResumeController:
                     "reasoning": "Enhanced with active action verbs while maintaining factual scope.",
                     "grounded_source": "Candidate Original Bullet",
                     "is_live_llm": False,
-                    "provider": "ARETE Grounded Engine"
+                    "provider": "Spark Business Solutions Grounded Engine"
                 }, None, 200
 
             return {
@@ -603,7 +603,7 @@ class ResumeController:
                 "  \"reasoning\": \"...\"\n"
                 "}"
             )
-            raw = call_llm(prompt, system_instruction="You are ARETE Resume Tailor. Truthful alignment only. Return JSON.")
+            raw = call_llm(prompt, system_instruction="You are Spark Business Solutions Resume Tailor. Truthful alignment only. Return JSON.")
             parsed = parse_llm_json(raw) or {}
             tailored_summary = parsed.get("tailored_summary") or f"Results-focused software professional with verifiable proficiency in {', '.join(prioritized_skills[:4])}, aligned with requirements for {job.title}."
 

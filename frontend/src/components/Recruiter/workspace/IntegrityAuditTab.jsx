@@ -61,9 +61,9 @@ export default function IntegrityAuditTab({ candidate }) {
         <div className="flex items-center justify-between pb-3 border-b border-[#E8DFD8] dark:border-[#33241C]">
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <h3 className="text-sm font-bold font-sans text-[#1C130E] dark:text-[#FAF6F0]">Proctoring Telemetry & Focus Event Log</h3>
+            <h3 className="text-sm font-bold font-sans text-[#1C130E] dark:text-[#FAF6F0]">Proctoring & Focus Event Log</h3>
           </div>
-          <span className="text-xs font-mono text-[#A89F91] dark:text-[#8C7E72]">{events.length} Telemetry Entries</span>
+          <span className="text-xs font-mono text-[#A89F91] dark:text-[#8C7E72]">{events.length} Events</span>
         </div>
 
         {events.length === 0 ? (

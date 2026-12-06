@@ -110,7 +110,7 @@ const LAYOUT_FORMATS = [
     id: 'classic',
     name: 'Wall Street Classic (Harvard)',
     badge: 'Finance & Law',
-    desc: 'Authoritative centered serif header, formal horizontal rules, and high-density academic flow',
+    desc: 'Classic centered serif header, formal horizontal rules, and high-density academic flow',
     icon: Landmark
   },
   {
@@ -247,10 +247,10 @@ const LANGUAGE_PROFICIENCY_OPTIONS = [
 ];
 
 const ACCENT_COLORS = [
-  { id: 'amber', hex: '#C27803', name: 'Amber Gold', desc: 'Signature ARETE roasted amber' },
+  { id: 'amber', hex: '#C27803', name: 'Amber Gold', desc: 'Signature Spark Business Solutions roasted amber' },
   { id: 'bronze', hex: '#D97706', name: 'Sunset Bronze', desc: 'Warm polished bronze' },
   { id: 'copper', hex: '#B45309', name: 'Warm Copper', desc: 'Deep metallic earth tone' },
-  { id: 'emerald', hex: '#059669', name: 'Emerald Forest', desc: 'Authoritative growth green' },
+  { id: 'emerald', hex: '#059669', name: 'Emerald Forest', desc: 'Deep emerald green' },
   { id: 'teal', hex: '#0D9488', name: 'Nordic Teal', desc: 'Modern technical spruce' },
   { id: 'cyan', hex: '#0891B2', name: 'Pacific Cyan', desc: 'Crisp vibrant high-contrast' },
   { id: 'sapphire', hex: '#2563EB', name: 'Royal Sapphire', desc: 'Executive cobalt blue' },
@@ -889,7 +889,7 @@ export default function AIResumeStudio() {
     setAiModal({
       isOpen: true,
       action,
-      title: modalTitle || 'ARETE AI Resume Intelligence',
+      title: modalTitle || 'Spark Business Solutions AI Resume Intelligence',
       targetField,
       originalText: currentText || '',
       suggestedText: '',
@@ -1099,7 +1099,7 @@ export default function AIResumeStudio() {
           Loading AI Resume Studio
         </h3>
         <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 max-w-sm">
-          Fetching authoritative profile credentials and persisted resume ledgers from the database...
+          Loading your profile and saved resumes...
         </p>
       </div>
     );
@@ -2048,7 +2048,7 @@ export default function AIResumeStudio() {
                   <button
                     onClick={() => setIsTailorModalOpen(true)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-[#C27803] dark:text-amber-400 border border-amber-500/20 transition"
-                    title="Audit skills against open jobs in ARETE"
+                    title="Audit skills against open jobs in Spark Business Solutions"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Match against Positions</span>
@@ -3370,7 +3370,7 @@ export default function AIResumeStudio() {
                           <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
                           <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
                           <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
-                          <span className="ml-2 text-stone-400 font-mono text-[11px]">bash — arete-cli@developer-studio</span>
+                          <span className="ml-2 text-stone-400 font-mono text-[11px]">bash — spark-cli@developer-studio</span>
                         </div>
                         <span className="text-[10px] text-stone-500 font-mono">git:(main) ✔</span>
                       </div>
@@ -4444,7 +4444,7 @@ export default function AIResumeStudio() {
                   onClick={loadTailorJobs}
                   disabled={isLoadingJobs}
                   className="inline-flex items-center gap-1 text-[11px] text-[#C27803] dark:text-amber-400 hover:underline"
-                  title="Refresh jobs from ledger"
+                  title="Refresh jobs from database"
                 >
                   <RefreshCw className={`w-3 h-3 ${isLoadingJobs ? 'animate-spin' : ''}`} />
                   <span>Refresh Positions</span>
@@ -4455,12 +4455,12 @@ export default function AIResumeStudio() {
                 onChange={(val) => { setSelectedTailorJobId(val); setTailorResult(null); }}
                 icon={Briefcase}
                 searchable={true}
-                searchPlaceholder="Search 800+ positions by role, company, or team..."
+                searchPlaceholder="Search positions by role, company, or team..."
                 options={allTailorJobs.map(job => ({
                   value: job.id,
                   label: job.title,
                   badge: job.department || 'Active',
-                  description: `${job.companyName || job.company_name || 'SparkX'} • ${job.location || 'Remote'} • ${job.experience_level || 'Engineering'}`,
+                  description: `${job.companyName || job.company_name || 'Spark Business Solutions'} • ${job.location || 'Remote'} • ${job.experience_level || 'Engineering'}`,
                   icon: Briefcase
                 }))}
                 placeholder={isLoadingJobs ? 'Loading active positions...' : `Choose a Job Requisition (${allTailorJobs.length} available)`}
@@ -4468,7 +4468,7 @@ export default function AIResumeStudio() {
               />
               {allTailorJobs.length === 0 && !isLoadingJobs && (
                 <div className="mt-2 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 text-[11px] text-amber-800 dark:text-amber-300 flex items-center justify-between">
-                  <span>No active positions currently published in the ledger.</span>
+                  <span>No active positions currently published.</span>
                   <button
                     type="button"
                     onClick={loadTailorJobs}

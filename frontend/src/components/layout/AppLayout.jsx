@@ -90,10 +90,10 @@ export default function AppLayout() {
               type="button"
               onClick={() => setIsAskSparkxOpen(true)}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#201814] text-stone-900 dark:text-[#EDE8E3] border border-[#E8DFD8] dark:border-[#3D2C22] text-xs font-semibold hover:border-brand-500/50 transition-colors shadow-xs"
-              title={`ARETE Copilot (${formatShortcut('J')})`}
+              title={`Spark Business Solutions Copilot (${formatShortcut('J')})`}
             >
               <Sparkles className="w-3.5 h-3.5 text-brand-600 dark:text-amber-400" />
-              <span>ARETE AI</span>
+              <span>Spark Business Solutions AI</span>
             </button>
             <button
               type="button"

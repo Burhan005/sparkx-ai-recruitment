@@ -191,7 +191,7 @@ export default function AIInterviewRoom() {
     {
       id: 'init-0',
       speaker: 'ai',
-      text: `Hello ${currentInterviewSession?.candidateName || activeCandidate?.name || 'Candidate'}! Welcome to your ARETE AI interview${activeJob ? ` for the ${activeJob.title} position` : ''}. I will ask you role-specific questions and may ask adaptive follow-ups based on your depth. Let's begin!`,
+      text: `Hello ${currentInterviewSession?.candidateName || activeCandidate?.name || 'Candidate'}! Welcome to your Spark Business Solutions AI interview${activeJob ? ` for the ${activeJob.title} position` : ''}. I will ask you role-specific questions and may ask adaptive follow-ups based on your depth. Let's begin!`,
       timestamp: '00:00'
     }
   ]);
@@ -593,7 +593,7 @@ export default function AIInterviewRoom() {
             )}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Per company recruitment protocol, candidates cannot enter the AI Interview Room until the recruiter reviews the application and schedules an official interview slot.
+            Candidates cannot enter the AI Interview Room until the recruiter reviews the application and schedules an official interview slot.
           </p>
         </div>
 
@@ -665,7 +665,7 @@ export default function AIInterviewRoom() {
                 <span>Interview Session Authorized</span>
               </span>
               <span className="text-[#A89A8D]">•</span>
-              <span className="text-xs font-semibold text-[#5C4D42] dark:text-[#C7B9AD]">{activeJob?.companyName || 'ARETE'}</span>
+              <span className="text-xs font-semibold text-[#5C4D42] dark:text-[#C7B9AD]">{activeJob?.companyName || 'Spark Business Solutions'}</span>
               <span className="text-[#A89A8D]">•</span>
               <span className="text-xs text-[#7A6B5D] dark:text-[#9A8B7D]">{activeJob?.department || 'Engineering'}</span>
             </div>
@@ -729,7 +729,7 @@ export default function AIInterviewRoom() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#7A6B5D] dark:text-[#A89A8D]">Verification</span>
                 </div>
                 <div className="text-xs font-bold text-[#2E2017] dark:text-[#FDFBF7]">Live Verification</div>
-                <div className="text-[10px] text-[#A89A8D]">Session telemetry</div>
+                <div className="text-[10px] text-[#A89A8D]">Session status</div>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#F7F4EF] dark:bg-[#150F0D] border border-[#E8DFD8] dark:border-[#33241C]">
@@ -896,7 +896,7 @@ export default function AIInterviewRoom() {
                 <Activity className="w-4 h-4 text-[#C27803] dark:text-[#F59E0B]" />
                 <div>
                   <div className="text-xs font-semibold text-[#2E2017] dark:text-[#FDFBF7]">Network</div>
-                  <div className="text-[10px] text-[#A89A8D]">Telemetry feed</div>
+                  <div className="text-[10px] text-[#A89A8D]">Camera feed</div>
                 </div>
               </div>
               <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
@@ -1062,7 +1062,7 @@ export default function AIInterviewRoom() {
                   {cameraError ? cameraError : "Camera feed unavailable or permissions required"}
                 </div>
                 <span className="text-xs text-[#A89A8D]">
-                  Voice input dictation and focus telemetry remain fully active
+                  Voice input dictation and tab-focus checks remain active
                 </span>
               </div>
             )}
@@ -1086,13 +1086,13 @@ export default function AIInterviewRoom() {
             </div>
           </div>
 
-          {/* Telemetry Simulator / Test Triggers (Recruiter Testing Mode Only) */}
+          {/* Proctoring Test / Test Triggers (Recruiter Testing Mode Only) */}
           {isRecruiterTesting && (
             <div className="p-4 rounded-2xl bg-[#FDFBF7] dark:bg-[#201814] border border-[#E8DFD8] dark:border-[#3D2C22] space-y-3 shadow-sm">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="flex items-center space-x-2 text-[#2E2017] dark:text-[#FDFBF7] font-mono">
                   <Zap className="w-3.5 h-3.5 text-[#C27803] dark:text-[#F59E0B]" />
-                  <span>Telemetry Simulator</span>
+                  <span>Proctoring Test</span>
                 </span>
                 <span className="text-[10px] text-[#A89A8D] font-mono">Recruiter Mode</span>
               </div>
@@ -1143,7 +1143,7 @@ export default function AIInterviewRoom() {
 
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="font-bold text-[#2E2017] dark:text-[#FDFBF7] text-sm">ARETE AI Interviewer</span>
+                    <span className="font-bold text-[#2E2017] dark:text-[#FDFBF7] text-sm">Spark Business Solutions AI Interviewer</span>
                     {isFollowUpActive && (
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25 font-mono">
                         Adaptive Follow-Up
@@ -1244,7 +1244,7 @@ export default function AIInterviewRoom() {
               >
                 <div className="flex items-center justify-between text-[10px] text-[#7A6B5D] dark:text-[#A89A8D] font-semibold">
                   <span className="flex items-center space-x-1.5">
-                    <span>{msg.speaker === 'ai' ? '🤖 ARETE AI' : '👤 You (Candidate)'}</span>
+                    <span>{msg.speaker === 'ai' ? '🤖 Spark Business Solutions AI' : '👤 You (Candidate)'}</span>
                     {msg.isAdaptive && (
                       <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-800 dark:text-amber-300 font-mono text-[9px] font-bold">
                         ADAPTIVE

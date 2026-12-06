@@ -2,7 +2,7 @@ import React from 'react';
 import { ShieldAlert, RefreshCw, Home } from 'lucide-react';
 
 /**
- * ErrorBoundary — Component Exception Boundary with ARETE Theme Support
+ * ErrorBoundary — Component Exception Boundary with Spark Business Solutions Theme Support
  * 
  * Catches unhandled React render-tree exceptions and provides a calm,
  * reassuring recovery screen with light and dark mode consistency.
@@ -18,7 +18,7 @@ export default class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('ARETE UI ErrorBoundary caught an unhandled error:', error, errorInfo);
+    console.error('Spark Business Solutions UI ErrorBoundary caught an unhandled error:', error, errorInfo);
     this.setState({ errorInfo });
   }
 

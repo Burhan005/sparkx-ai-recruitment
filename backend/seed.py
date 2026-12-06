@@ -1,5 +1,5 @@
 """
-Database Seeding Script for SparkX AI Recruitment
+Database Seeding Script for Spark Business Solutions
 Pre-populates SQLite/PostgreSQL with realistic demo data.
 Run: python seed.py
 """
@@ -52,7 +52,7 @@ def seed(force=False):
         if not default_org:
             default_org = OrganizationModel(
                 id="org-sparkx-default",
-                name="SparkX Technologies",
+                name="Spark Business Solutions",
                 slug="sparkx-technologies",
                 domain="sparkx.ai",
                 is_active=True

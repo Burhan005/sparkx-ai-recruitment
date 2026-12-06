@@ -227,7 +227,7 @@ export default function ResumeUploadModal({ job, onClose }) {
     try {
       const saved = await applyForJob({
         jobId: job.id,
-        companyName: job.companyName || 'SparkX Technologies',
+        companyName: job.companyName || 'Spark Business Solutions',
         name: candidateName,
         email: candidateEmail,
         phone: candidatePhone || '+91 98000 00000',
@@ -291,7 +291,7 @@ export default function ResumeUploadModal({ job, onClose }) {
               </span>
               <h3 className="text-2xl font-bold text-stone-900 dark:text-stone-100">Application Received</h3>
               <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 max-w-lg mx-auto leading-relaxed">
-                Thank you, <strong>{submittedCandidate.name}</strong>. Your profile and application have been recorded for <strong>{job.title}</strong> at <strong>{job.companyName || 'SparkX Technologies'}</strong>.
+                Thank you, <strong>{submittedCandidate.name}</strong>. Your profile and application have been recorded for <strong>{job.title}</strong> at <strong>{job.companyName || 'Spark Business Solutions'}</strong>.
               </p>
             </div>
 

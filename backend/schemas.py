@@ -10,7 +10,7 @@ VALID_PERIODS = {"annual", "monthly"}
 
 class JobCreate(BaseModel):
     title: str
-    company_name: Optional[str] = "SparkX Technologies"
+    company_name: Optional[str] = "Spark Business Solutions"
     organization_id: Optional[str] = "org-sparkx-default"
     department: str
     location: str = "Remote"
@@ -172,7 +172,7 @@ class JobResponse(JobCreate):
 
 class CandidateApply(BaseModel):
     job_id: str
-    company_name: Optional[str] = "SparkX Technologies"
+    company_name: Optional[str] = "Spark Business Solutions"
     name: str
     email: str
     phone: Optional[str] = None
@@ -2050,7 +2050,7 @@ class JobDescriptionDraft(BaseModel):
     skill_mappings: List[SkillMappingItem]
     unresolved_skills: List[str]
     missing_information_notices: List[str]
-    provider: str = "ARETE Procedural Engine"
+    provider: str = "Spark Business Solutions Procedural Engine"
     refinement_summary: Optional[str] = None
 
 

@@ -176,7 +176,7 @@ export default function SkillIntelligenceTab({ candidate, activeJob }) {
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            <span>Authoritative Requirement Breakdown & Mathematical Proof</span>
+            <span>Requirement Breakdown & Skill Match</span>
           </h3>
           <span className="text-xs font-mono text-slate-400">
             {evaluatedRequirements.length} Requirement{evaluatedRequirements.length === 1 ? '' : 's'} Evaluated
@@ -185,7 +185,7 @@ export default function SkillIntelligenceTab({ candidate, activeJob }) {
 
         {loading ? (
           <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400 animate-pulse">
-            Computing authoritative database-backed match result...
+            Calculating skill match...
           </div>
         ) : evaluatedRequirements.length === 0 ? (
           <div className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
@@ -331,7 +331,7 @@ export default function SkillIntelligenceTab({ candidate, activeJob }) {
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Layers className="w-4 h-4 text-brand-500" />
-            <span>Relational Skill Inventory & Evidence Ledger</span>
+            <span>Verified Skill Inventory & Evidence</span>
           </h3>
           <span className="text-xs font-mono text-slate-400">
             {relationalSkills.length} Canonical Association{relationalSkills.length === 1 ? '' : 's'}

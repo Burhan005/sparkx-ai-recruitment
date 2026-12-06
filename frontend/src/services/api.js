@@ -9,7 +9,7 @@ export function normalizeJob(j) {
   if (!j) return j;
   return {
     ...j,
-    companyName:       j.company_name       ?? j.companyName       ?? 'SparkX Technologies',
+    companyName:       j.company_name       ?? j.companyName       ?? 'Spark Business Solutions',
     requiredSkills:    j.required_skills    ?? j.requiredSkills    ?? [],
     minExperienceYears:j.min_experience_years != null ? j.min_experience_years : (j.minExperienceYears ?? 2),
     optionalCriteria:  j.optional_criteria  ?? j.optionalCriteria  ?? '',
@@ -37,7 +37,7 @@ export function normalizeCandidate(c) {
   return {
     ...c,
     jobId:           c.job_id          ?? c.jobId,
-    companyName:     c.company_name    ?? c.companyName    ?? 'SparkX Technologies',
+    companyName:     c.company_name    ?? c.companyName    ?? 'Spark Business Solutions',
     matchScore:      c.match_score     != null ? c.match_score     : (c.matchScore     ?? 0),
     experienceYears: c.experience_years != null ? c.experience_years : (c.experienceYears ?? 0),
     appliedDate:     c.applied_date    ?? c.appliedDate    ?? '',
@@ -642,7 +642,7 @@ export const api = {
     try {
       const payload = {
         job_id:            candData.jobId,
-        company_name:      candData.companyName || 'SparkX Technologies',
+        company_name:      candData.companyName || 'Spark Business Solutions',
         name:              candData.name,
         email:             candData.email,
         phone:             candData.phone || '+91 98000 00000',
@@ -686,7 +686,7 @@ export const api = {
         email: app.email,
         jobId: app.job_id,
         jobTitle: app.job_title,
-        companyName: app.company_name || 'SparkX Technologies',
+        companyName: app.company_name || 'Spark Business Solutions',
         department: app.department,
         location: app.location,
         appliedDate: app.applied_date,
@@ -2332,6 +2332,8 @@ export const api = {
       throw err;
     }
   },
+  API_BASE_URL,
 };
 
+export { API_BASE_URL };
 export default api;

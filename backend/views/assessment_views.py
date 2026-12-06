@@ -93,7 +93,12 @@ def run_code(
     """Execute Python, JS, SQL code in isolated sandbox."""
     if payload.candidate_id:
         if payload.candidate_id in ["preview", "recruiter-preview", "demo-recruiter-preview"]:
-            if current_user and current_user.role == "recruiter" and payload.job_id:
+            if not current_user or current_user.role != "recruiter":
+                raise HTTPException(
+                    status_code=403 if current_user else 401,
+                    detail="Recruiter authentication required for preview sandbox execution."
+                )
+            if payload.job_id:
                 job = db.query(JobModel).filter(JobModel.id == payload.job_id).first()
                 if job:
                     verify_recruiter_tenant(current_user, job, "job")
@@ -677,7 +682,12 @@ def get_assessment(
     is_preview = candidate_id in ["preview", "recruiter-preview", "demo-recruiter-preview"]
 
     if is_preview:
-        if is_recruiter and job_id:
+        if not is_recruiter:
+            raise HTTPException(
+                status_code=403 if current_user else 401,
+                detail="Recruiter authentication required for assessment preview."
+            )
+        if job_id:
             job = db.query(JobModel).filter(JobModel.id == job_id).first()
             if job:
                 verify_recruiter_tenant(current_user, job, "job")
@@ -731,6 +741,11 @@ def start_assessment(
     Transitions assessment_status from invited to in_progress.
     """
     if candidate_id in ["preview", "recruiter-preview", "demo-recruiter-preview"]:
+        if not current_user or current_user.role != "recruiter":
+            raise HTTPException(
+                status_code=403 if current_user else 401,
+                detail="Recruiter authentication required for preview assessment."
+            )
         return {"success": True, "message": "Preview assessment started"}
 
     if not current_user:

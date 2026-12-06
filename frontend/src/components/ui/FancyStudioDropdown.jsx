@@ -3,7 +3,7 @@ import { ChevronDown, Check, Search, Sparkles } from 'lucide-react';
 
 /**
  * FancyStudioDropdown — Luxury Glassmorphic Studio Dropdown Component
- * Designed specifically for ARETE luxury aesthetic:
+ * Designed specifically for Spark Business Solutions luxury aesthetic:
  * - Fluid sizing with zero awkward truncation
  * - Top gold/amber hairline gradient
  * - Rich option cards with custom icons, color swatches, font samples, and badges

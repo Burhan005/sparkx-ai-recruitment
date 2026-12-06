@@ -112,7 +112,7 @@ export default function LoginScreen({ mode, onLogin }) {
       return;
     }
 
-    const displayName = user.name || (user.role === 'recruiter' ? 'ARETE Recruiter' : 'Candidate');
+    const displayName = user.name || (user.role === 'recruiter' ? 'Spark Business Solutions Recruiter' : 'Candidate');
     setSuccessMsg(`Welcome back, ${displayName}. Credentials verified. Synchronizing session workspace...`);
     
     // Smooth transition allowing the user to observe verified authentication state
@@ -236,7 +236,7 @@ export default function LoginScreen({ mode, onLogin }) {
     }
 
     const displayName = user?.name || name.trim() || 'Candidate';
-    setSuccessMsg(`Account successfully established. Welcome to ARETE, ${displayName}. Loading console...`);
+    setSuccessMsg(`Account successfully established. Welcome to Spark Business Solutions, ${displayName}. Loading console...`);
 
     setTimeout(() => {
       effectiveLogin(user);
@@ -266,7 +266,7 @@ export default function LoginScreen({ mode, onLogin }) {
 
     setLoading(false);
     setForgotStep(2);
-    setSuccessMsg(data?.message || 'A 6-digit cryptographic verification code has been dispatched.');
+    setSuccessMsg(data?.message || 'A 6-digit verification code has been sent.');
     if (data?.dev_code) {
       setDevCode(data.dev_code);
       setResetCode(data.dev_code);
@@ -345,7 +345,7 @@ export default function LoginScreen({ mode, onLogin }) {
         <div 
           onClick={() => smoothNavigate('/home')}
           className="relative z-10 cursor-pointer group active:scale-[0.99] transition-transform"
-          title="Return to ARETE Home"
+          title="Return to Spark Business Solutions Home"
         >
           <AreteLogo
             size="lg"
@@ -375,7 +375,7 @@ export default function LoginScreen({ mode, onLogin }) {
             </h1>
 
             <p className="text-stone-600 dark:text-stone-400 text-xs xl:text-sm leading-relaxed max-w-lg font-normal">
-              Empirical skill verification, multi-signal integrity telemetry, and deterministic talent workflows designed for enterprise rigor.
+              Skill verification, live session proctoring, and structured hiring workflows built for modern recruitment teams.
             </p>
           </div>
 
@@ -384,7 +384,7 @@ export default function LoginScreen({ mode, onLogin }) {
             <div className="flex items-center justify-between border-b border-[#EFEAE2] dark:border-[#2C211A] pb-2.5">
               <span className="text-[10.5px] font-mono font-bold tracking-widest uppercase text-stone-600 dark:text-stone-400 flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-[#C27803] dark:text-amber-400" />
-                <span>Deterministic Verification Matrix</span>
+                <span>Live Verification</span>
               </span>
               <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
                 <span className="relative flex h-2 w-2">
@@ -398,20 +398,20 @@ export default function LoginScreen({ mode, onLogin }) {
             <div className="grid grid-cols-1 gap-3 pt-0.5">
               {[
                 { 
-                  title: 'Skill Evidence & Sandbox Execution', 
-                  desc: 'Multi-category adaptive code analysis with empirical execution logs.', 
+                  title: 'Coding & Skill Assessments', 
+                  desc: 'Multi-language coding challenges with automated test-case verification.', 
                   icon: Brain,
                   delay: '100ms'
                 },
                 { 
-                  title: 'Multi-Signal Integrity Telemetry', 
-                  desc: 'Continuous gaze, audio, and tamper-resistant audit verification.', 
+                  title: 'Live Session Proctoring', 
+                  desc: 'Continuous camera, audio, and tab-focus verification during assessments.', 
                   icon: ShieldCheck,
                   delay: '220ms'
                 },
                 { 
-                  title: 'Calibrated Parity & Zero Bias', 
-                  desc: 'Objective rubric scoring removing subjective recruitment friction.', 
+                  title: 'Structured Rubric Scoring', 
+                  desc: 'Consistent evaluation criteria to help hiring teams compare candidates fairly.', 
                   icon: Compass,
                   delay: '340ms'
                 },
@@ -444,7 +444,7 @@ export default function LoginScreen({ mode, onLogin }) {
             ἀρετή — Fulfillment of purpose through excellence.
           </span>
           <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400 dark:text-stone-500">
-            SOC-2 Type II • ISO 27001
+            Encrypted Auth • Audit Trail
           </span>
         </div>
       </div>
@@ -457,7 +457,7 @@ export default function LoginScreen({ mode, onLogin }) {
           <div 
             onClick={() => smoothNavigate('/home')}
             className="lg:hidden cursor-pointer group active:scale-[0.98] transition-transform select-none"
-            title="Return to ARETE Home"
+            title="Return to Spark Business Solutions Home"
           >
             <AreteLogo size="sm" />
           </div>
@@ -467,7 +467,7 @@ export default function LoginScreen({ mode, onLogin }) {
               type="button"
               onClick={() => smoothNavigate('/home')}
               className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg border border-[#E0D7CE] dark:border-[#382B22] bg-white dark:bg-[#1E1713] text-stone-700 dark:text-stone-300 hover:text-[#C27803] dark:hover:text-amber-400 hover:border-amber-400/40 active:scale-[0.98] transition shadow-2xs text-xs font-medium cursor-pointer"
-              title="Return to ARETE Public Home"
+              title="Return to Spark Business Solutions Public Home"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="text-[11.5px]">Back to Home</span>
@@ -548,8 +548,8 @@ export default function LoginScreen({ mode, onLogin }) {
               {/* Card Header & Title */}
               <div className="text-center space-y-1.5 mb-7 w-full">
                 <h2 className="text-2xl sm:text-[1.75rem] font-sans font-bold text-[#1C130E] dark:text-white tracking-tight">
-                  {tab === 'signin' && 'Sign in to ARETE'}
-                  {tab === 'signup' && 'Create Your ARETE Account'}
+                  {tab === 'signin' && 'Sign in to Spark Business Solutions'}
+                  {tab === 'signup' && 'Create Your Spark Business Solutions Account'}
                   {tab === 'forgot' && (forgotStep === 1 ? 'Recover Account Access' : 'Establish New Password')}
                 </h2>
                 <p className="text-xs text-stone-600 dark:text-stone-400 max-w-sm mx-auto leading-relaxed">
@@ -557,7 +557,7 @@ export default function LoginScreen({ mode, onLogin }) {
                   {tab === 'signup' && 'Register your profile to participate in verified assessments or manage candidate pipelines.'}
                   {tab === 'forgot' && (forgotStep === 1 
                     ? 'Enter your registered email address to receive a secure 6-digit recovery code.' 
-                    : 'Provide the cryptographic verification code to update your authentication password.')}
+                    : 'Enter the 6-digit verification code to update your password.')}
                 </p>
               </div>
 
@@ -643,11 +643,11 @@ export default function LoginScreen({ mode, onLogin }) {
                     {password && (
                       <div className="space-y-1 pt-1.5 animate-fade-in-up">
                         <div className="flex items-center justify-between text-[10px]">
-                          <span className="text-stone-500 dark:text-stone-400">Entropy Score</span>
+                          <span className="text-stone-500 dark:text-stone-400">Password Strength</span>
                           <span className="font-semibold text-[#C27803] dark:text-amber-400">
                             {passwordStrength === 1 && 'Basic (6+ chars)'}
                             {passwordStrength === 2 && 'Moderate length'}
-                            {passwordStrength === 3 && 'High entropy'}
+                            {passwordStrength === 3 && 'Strong'}
                             {passwordStrength === 4 && 'Enterprise-grade'}
                           </span>
                         </div>
@@ -703,7 +703,7 @@ export default function LoginScreen({ mode, onLogin }) {
                       onClick={() => switchToTab('signup')}
                       className="text-xs text-stone-600 hover:text-[#1C130E] dark:text-stone-400 dark:hover:text-white transition cursor-pointer"
                     >
-                      New to ARETE? <span className="font-semibold underline text-[#C27803] dark:text-amber-400">Establish Account</span>
+                      New to Spark Business Solutions? <span className="font-semibold underline text-[#C27803] dark:text-amber-400">Create Account</span>
                     </button>
                   </div>
 
@@ -716,10 +716,10 @@ export default function LoginScreen({ mode, onLogin }) {
                     <span>•</span>
                     <span className="flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                      <span>SOC-2 Certified</span>
+                      <span>Encrypted Auth</span>
                     </span>
                     <span>•</span>
-                    <span>Deterministic Audit Ledger</span>
+                    <span>Audit Trail</span>
                   </div>
                 </form>
               )}
@@ -930,7 +930,7 @@ export default function LoginScreen({ mode, onLogin }) {
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#120E0C] border border-amber-300 dark:border-amber-700/50 text-[#1C130E] dark:text-white text-xs placeholder-stone-400 focus:outline-none focus:border-[#C27803] shadow-2xs"
                       />
                       <p className="text-[10.5px] text-stone-500 dark:text-stone-400 leading-tight">
-                        Recruiter console access requires an organizational administrative key provisioned by ARETE.
+                        Recruiter console access requires an organizational administrative key provisioned by Spark Business Solutions.
                       </p>
                     </div>
                   )}
@@ -996,7 +996,7 @@ export default function LoginScreen({ mode, onLogin }) {
                           </>
                         ) : (
                           <>
-                            <span>Establish ARETE Account</span>
+                            <span>Establish Spark Business Solutions Account</span>
                             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1.5" />
                           </>
                         )}
@@ -1035,7 +1035,7 @@ export default function LoginScreen({ mode, onLogin }) {
                             value={forgotEmail}
                             onChange={e => setForgotEmail(e.target.value)}
                             required
-                            placeholder="candidate@arete.ai or recruiter@arete.ai"
+                            placeholder="candidate@sparkbusinesssolutions.com or sparkbusinesssolution63@gmail.com"
                             className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white dark:bg-[#120E0C] border border-[#E5DDD2] dark:border-[#382B22] focus:bg-[#FAF8F5] dark:focus:bg-[#1A1411] text-[#1C130E] dark:text-white text-xs sm:text-sm placeholder-stone-400 focus:outline-none focus:border-[#C27803] dark:focus:border-amber-500/80 focus:ring-2 focus:ring-[#C27803]/15 dark:focus:ring-amber-500/20 shadow-2xs transition-all"
                           />
                         </div>
@@ -1050,7 +1050,7 @@ export default function LoginScreen({ mode, onLogin }) {
                           {loading ? (
                             <div className="flex items-center space-x-2">
                               <Loader2 className="w-4 h-4 animate-spin text-white" />
-                              <span>Dispatching Cryptographic Code...</span>
+                              <span>Sending Verification Code...</span>
                             </div>
                           ) : (
                             <>

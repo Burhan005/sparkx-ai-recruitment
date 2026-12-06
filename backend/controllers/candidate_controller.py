@@ -6,7 +6,7 @@ import uuid
 from typing import Optional, List, Dict, Any, Tuple, Union
 from datetime import datetime, timedelta
 from sqlalchemy import or_
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from models.db_models import CandidateModel, JobModel, CandidateStateLogModel, UserModel
 from schemas import (
     CandidateApply, CandidateStatusUpdate, CandidateScheduleRequest, 
@@ -48,6 +48,24 @@ class CandidateController:
         return c
 
     @staticmethod
+    def _enrich_candidates_batch(candidates: List[CandidateModel], db: Session = None) -> List[CandidateModel]:
+        """Batch-enrich candidates in O(N) with 1 relational skills query instead of N+1."""
+        if not candidates:
+            return candidates
+        skills_map: Dict[str, List[Dict[str, Any]]] = {}
+        if db:
+            from services.skill_service import SkillService
+            try:
+                skills_map = SkillService.get_candidates_skills_detailed_batch([c.id for c in candidates], db)
+            except Exception:
+                skills_map = {}
+        for c in candidates:
+            job = getattr(c, "job", None)
+            c.compensation_analysis = analyze_candidate_application(c, job)
+            c.relational_skills = skills_map.get(c.id, [])
+        return candidates
+
+    @staticmethod
     def get_all_candidates(
         db: Session,
         skip: int = 0,
@@ -63,7 +81,7 @@ class CandidateController:
         q: str = None,
         organization_id: str = None
     ):
-        query = db.query(CandidateModel)
+        query = db.query(CandidateModel).options(joinedload(CandidateModel.job))
         if organization_id:
             query = query.filter(CandidateModel.organization_id == organization_id)
         if job_id and job_id != "ALL":
@@ -84,81 +102,68 @@ class CandidateController:
         if max_expected_ctc is not None:
             query = query.filter(CandidateModel.expected_ctc_max <= max_expected_ctc)
 
+        has_comp_filter = bool(compensation_status and compensation_status != "All")
+        if not has_comp_filter:
+            candidates = query.offset(skip).limit(limit).all()
+            return CandidateController._enrich_candidates_batch(candidates, db)
+
         candidates = query.all()
-        for c in candidates:
-            CandidateController._enrich_candidate(c, db)
-
-        if compensation_status and compensation_status != "All":
-            norm_status = compensation_status.lower().strip()
-            candidates = [
-                c for c in candidates
-                if c.compensation_analysis and (
-                    c.compensation_analysis["relationship"] == norm_status or
-                    norm_status in c.compensation_analysis["relationship"]
-                )
-            ]
-
+        CandidateController._enrich_candidates_batch(candidates, db)
+        norm_status = compensation_status.lower().strip()
+        candidates = [
+            c for c in candidates
+            if c.compensation_analysis and (
+                c.compensation_analysis["relationship"] == norm_status or
+                norm_status in c.compensation_analysis["relationship"]
+            )
+        ]
         return candidates[skip : skip + limit]
 
     @staticmethod
     def get_pipeline_summary(db: Session, organization_id: str, job_id: Optional[str] = None):
         """
-        Authoritative pipeline summary and counts across all 4 independent dimensions:
+        Pipeline summary and counts across all 4 independent dimensions:
         stage, assessment_status, interview_status, hiring_decision.
-        Computed directly from database records scoped to the recruiter's organization and optional job.
+        Uses lightweight column projection and a single-pass O(N) aggregation.
         """
-        base_query = db.query(CandidateModel)
+        base_query = db.query(
+            CandidateModel.stage,
+            CandidateModel.assessment_status,
+            CandidateModel.interview_status,
+            CandidateModel.hiring_decision,
+            CandidateModel.scores,
+            CandidateModel.coding_score,
+        )
         if organization_id:
             base_query = base_query.filter(CandidateModel.organization_id == organization_id)
         if job_id and job_id != "ALL":
             base_query = base_query.filter(CandidateModel.job_id == job_id)
 
-        candidates = base_query.all()
-        total_candidates = len(candidates)
+        rows = base_query.all()
+        total_candidates = len(rows)
 
         stage_counts = {st: 0 for st in VALID_STAGES}
-        for c in candidates:
-            st = (c.stage or STAGE_APPLIED).lower().strip()
-            if st in stage_counts:
-                stage_counts[st] += 1
-            else:
-                stage_counts[st] = 1
-
         assessment_counts = {ast: 0 for ast in VALID_ASSESSMENT_STATUSES}
-        for c in candidates:
-            ast = (c.assessment_status or ASSESS_NOT_INVITED).lower().strip()
-            if ast in assessment_counts:
-                assessment_counts[ast] += 1
-            else:
-                assessment_counts[ast] = 1
-
         interview_counts = {ist: 0 for ist in VALID_INTERVIEW_STATUSES}
-        for c in candidates:
-            ist = (c.interview_status or INTERVIEW_NOT_SCHEDULED).lower().strip()
-            if ist in interview_counts:
-                interview_counts[ist] += 1
-            else:
-                interview_counts[ist] = 1
-
         decision_counts = {dec: 0 for dec in VALID_HIRING_DECISIONS}
-        for c in candidates:
-            dec = (c.hiring_decision or DECISION_UNDECIDED).lower().strip()
-            if dec in decision_counts:
-                decision_counts[dec] += 1
-            else:
-                decision_counts[dec] = 1
-
-        # Count distinct candidates who have completed an assessment OR interview OR have valid scores
         evaluated_candidates = 0
-        for c in candidates:
-            ast = (c.assessment_status or "").lower().strip()
-            ist = (c.interview_status or "").lower().strip()
-            has_scores = False
-            if isinstance(c.scores, dict) and (c.scores.get("overall") or 0) > 0:
-                has_scores = True
-            elif c.coding_score and c.coding_score > 0:
-                has_scores = True
 
+        for row_stage, row_ast, row_ist, row_dec, row_scores, row_coding in rows:
+            st = (row_stage or STAGE_APPLIED).lower().strip()
+            stage_counts[st] = stage_counts.get(st, 0) + 1
+
+            ast = (row_ast or ASSESS_NOT_INVITED).lower().strip()
+            assessment_counts[ast] = assessment_counts.get(ast, 0) + 1
+
+            ist = (row_ist or INTERVIEW_NOT_SCHEDULED).lower().strip()
+            interview_counts[ist] = interview_counts.get(ist, 0) + 1
+
+            dec = (row_dec or DECISION_UNDECIDED).lower().strip()
+            decision_counts[dec] = decision_counts.get(dec, 0) + 1
+
+            has_scores = (
+                isinstance(row_scores, dict) and (row_scores.get("overall") or 0) > 0
+            ) or bool(row_coding and row_coding > 0)
             if ast == ASSESS_EVALUATED or ist == INTERVIEW_COMPLETED or has_scores:
                 evaluated_candidates += 1
 
@@ -264,7 +269,7 @@ class CandidateController:
         match_score = match_result.get("match_score", 0)
         match_details = match_result.get("match_details", {})
 
-        comp_name = getattr(job, "company_name", "SparkX Technologies") or payload.company_name or "SparkX Technologies"
+        comp_name = getattr(job, "company_name", "Spark Business Solutions") or payload.company_name or "Spark Business Solutions"
         now_str = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
 
         # Check if candidate has already applied for this job
@@ -291,9 +296,9 @@ class CandidateController:
             "recipient": payload.email,
             "body": (
                 f"Hello {payload.name},\n\n"
-                f"Thank you for applying to the {job_title} position at SparkX Technologies.\n"
+                f"Thank you for applying to the {job_title} position at Spark Business Solutions.\n"
                 f"Our recruitment committee is reviewing your application against role requirements.\n\n"
-                f"Best regards,\nSparkX AI Recruitment Team"
+                f"Best regards,\nSpark Business Solutions Team"
             )
         }
 
@@ -763,7 +768,7 @@ class CandidateController:
                     f"You have been officially invited to complete the technical assessment for {job_title}.\n"
                     f"Please log in to your SparkX portal and navigate to 'Role Assessment' to begin your assessment.\n\n"
                     f"{custom_message}\n\n"
-                    f"Best regards,\nSparkX AI Recruitment Team"
+                    f"Best regards,\nSpark Business Solutions Team"
                 )
             )
         except Exception as e:
@@ -837,7 +842,7 @@ class CandidateController:
         result = []
         for app in applications:
             job = app.job
-            comp_name = app.company_name or (job.company_name if job else "SparkX Technologies")
+            comp_name = app.company_name or (job.company_name if job else "Spark Business Solutions")
 
             result.append({
                 "id": app.id,
@@ -1269,12 +1274,12 @@ class CandidateController:
             if google_event_link:
                 credentials_block += f"• Google Calendar Event: {google_event_link}\n"
         elif meet_provider == "jitsi":
-            platform_name = "ARETE Video Room (Jitsi)"
+            platform_name = "Spark Business Solutions Video Room (Jitsi)"
             platform_icon = "🎥"
             join_instruction = f"Click the video link below to join. No login required — works in any browser."
             credentials_block = (
                 f"VIDEO CONFERENCE CREDENTIALS:\n"
-                f"• Platform: ARETE Video Room (Jitsi — HD Video, no login needed)\n"
+                f"• Platform: Spark Business Solutions Video Room (Jitsi — HD Video, no login needed)\n"
                 f"• Direct Video Link: {meet_url}\n"
             )
         else:
@@ -1286,7 +1291,7 @@ class CandidateController:
                 f"• Meeting Link: {meet_url}\n"
             )
 
-        subject = f"[ARETE RESCHEDULED] AI Video Interview: {job_title}" if is_reschedule else f"[ARETE CONFIRMED] AI Video Interview: {job_title}"
+        subject = f"[Spark Business Solutions RESCHEDULED] AI Video Interview: {job_title}" if is_reschedule else f"[Spark Business Solutions CONFIRMED] AI Video Interview: {job_title}"
         body = (
             f"Dear {candidate.name},\n\n"
             f"Your AI Video Interview for the position of {job_title} has been officially {'rescheduled to a revised time slot' if is_reschedule else 'confirmed'}!\n\n"
@@ -1300,7 +1305,7 @@ class CandidateController:
             f"2. Meeting Link: {meet_url}\n"
             f"3. Ensure your webcam, microphone, and a quiet environment are ready.\n\n"
             f"Best regards,\n"
-            f"ARETE Talent Intelligence Team"
+            f"Spark Business Solutions Team"
         )
 
         # Provider-aware credential box color
@@ -1310,7 +1315,7 @@ class CandidateController:
         html = f"""
         <div style="font-family: Arial, sans-serif; background-color: #070A12; color: #FFFFFF; padding: 32px; border-radius: 16px; max-width: 540px; margin: 0 auto; border: 1px solid #1e293b;">
           <div style="margin-bottom: 20px;">
-            <span style="font-size: 20px; font-weight: 800; color: #d4af37; font-family: Arial, sans-serif;">ARETE</span>
+            <span style="font-size: 20px; font-weight: 800; color: #d4af37; font-family: Arial, sans-serif;">Spark Business Solutions</span>
             <span style="font-size: 13px; color: #a8a29e; margin-left: 8px;">Where Talent Meets Intelligence</span>
           </div>
           <h2 style="color: #ffffff; margin-top: 0; font-size: 22px; font-family: Arial, sans-serif;">{'AI Video Interview Rescheduled' if is_reschedule else 'AI Video Interview Confirmed'}</h2>
@@ -1360,7 +1365,7 @@ class CandidateController:
             <strong>Instructions:</strong> {join_instruction} Ensure camera and microphone permissions are enabled.
           </p>
           <hr style="border: none; border-top: 1px solid #1e293b; margin: 24px 0;" />
-          <p style="color: #64748b; font-size: 11px; text-align: center; font-family: Arial, sans-serif;">SparkX AI Recruitment Intelligence Platform</p>
+          <p style="color: #64748b; font-size: 11px; text-align: center; font-family: Arial, sans-serif;">Spark Business Solutions Intelligence Platform</p>
         </div>
         """
 
@@ -1435,54 +1440,54 @@ class CandidateController:
             meet_line = "• Meeting Link: To be shared prior to interview\n"
 
         if payload.template_type == "interview_invitation":
-            subject = f"[ARETE INTERVIEW] Invitation for {job_title}"
+            subject = f"[Spark Business Solutions INTERVIEW] Invitation for {job_title}"
             body = (
                 f"Dear {candidate.name},\n\n"
-                f"You are invited to an AI Video Interview for the position of {job_title} at ARETE.\n\n"
+                f"You are invited to an AI Video Interview for the position of {job_title} at Spark Business Solutions.\n\n"
                 f"• Scheduled Slot: {scheduled_slot}\n"
                 f"{meet_line}"
-                f"• ARETE Portal URL: {os.environ.get('FRONTEND_BASE_URL', 'http://localhost:5173')}\n\n"
+                f"• Spark Business Solutions Portal URL: {os.environ.get('FRONTEND_BASE_URL', 'http://localhost:5173')}\n\n"
                 f"{payload.custom_message or 'Please join at the scheduled time using the link above.'}\n\n"
-                f"Best regards,\nARETE Talent Intelligence Team"
+                f"Best regards,\nSpark Business Solutions Team"
             )
         elif payload.template_type == "interview_reminder":
-            subject = f"[ARETE REMINDER] Upcoming AI Interview for {job_title}"
+            subject = f"[Spark Business Solutions REMINDER] Upcoming AI Interview for {job_title}"
             body = (
                 f"Dear {candidate.name},\n\n"
                 f"This is a reminder for your upcoming AI Video Interview for {job_title}.\n\n"
                 f"• Scheduled Time: {scheduled_slot}\n"
                 f"{meet_line}"
-                f"• ARETE Portal URL: {os.environ.get('FRONTEND_BASE_URL', 'http://localhost:5173')}\n\n"
+                f"• Spark Business Solutions Portal URL: {os.environ.get('FRONTEND_BASE_URL', 'http://localhost:5173')}\n\n"
                 f"{payload.custom_message or 'Please ensure your camera and microphone are ready before joining.'}\n\n"
-                f"Best regards,\nARETE Talent Intelligence Team"
+                f"Best regards,\nSpark Business Solutions Team"
             )
         elif payload.template_type == "offer_letter":
-            subject = f"[ARETE OFFER] Official Offer Letter: {job_title}"
+            subject = f"[Spark Business Solutions OFFER] Official Offer Letter: {job_title}"
             body = (
                 f"Dear {candidate.name},\n\n"
-                f"Congratulations! We are delighted to officially offer you the position of {job_title} at ARETE.\n\n"
+                f"Congratulations! We are delighted to officially offer you the position of {job_title} at Spark Business Solutions.\n\n"
                 f"{payload.custom_message or 'Our recruitment team was highly impressed with your interview performance and technical competencies.'}\n\n"
                 f"Please log in to your candidate portal at {os.environ.get('FRONTEND_BASE_URL', 'http://localhost:5173')} to view your formal offer details.\n\n"
                 f"Warmest regards,\nARETE Talent Acquisition"
             )
         elif payload.template_type == "rejection_notice":
-            subject = f"[ARETE NOTICE] Update on your application for {job_title}"
+            subject = f"[Spark Business Solutions NOTICE] Update on your application for {job_title}"
             body = (
                 f"Dear {candidate.name},\n\n"
-                f"Thank you for your interest in the position of {job_title} at ARETE and for taking the time to participate in our recruitment assessment.\n\n"
+                f"Thank you for your interest in the position of {job_title} at Spark Business Solutions and for taking the time to participate in our recruitment assessment.\n\n"
                 f"After careful consideration of all applications, we regret to inform you that we will not be moving forward with your candidacy for this position at this time.\n\n"
                 f"{payload.custom_message or 'Our hiring team reviewed your qualifications thoroughly; however, we have chosen to advance candidates whose immediate background more directly aligns with the specific requirements of this opening.'}\n\n"
-                f"We genuinely appreciate your time, effort, and interest in ARETE. We will keep your resume on file for future opportunities that match your expertise.\n\n"
+                f"We genuinely appreciate your time, effort, and interest in Spark Business Solutions. We will keep your resume on file for future opportunities that match your expertise.\n\n"
                 f"We wish you the very best in your professional endeavors.\n\n"
                 f"Sincerely,\nARETE Talent Acquisition Team"
             )
         else:
-            subject = f"[ARETE UPDATE] Application Status for {job_title}"
+            subject = f"[Spark Business Solutions UPDATE] Application Status for {job_title}"
             body = (
                 f"Dear {candidate.name},\n\n"
                 f"{payload.custom_message or f'Thank you for your interest in the {job_title} position. This is an update regarding your application status.'}\n\n"
                 f"Portal URL: {os.environ.get('FRONTEND_BASE_URL', 'http://localhost:5173')}\n\n"
-                f"Best regards,\nARETE Talent Intelligence Team"
+                f"Best regards,\nSpark Business Solutions Team"
             )
 
         # Status badge for HTML card
@@ -1500,7 +1505,7 @@ class CandidateController:
           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 20px;">
             <tr>
               <td align="left">
-                <span style="font-size: 18px; font-weight: 800; color: #d4af37; font-family: Arial, sans-serif;">ARETE</span>
+                <span style="font-size: 18px; font-weight: 800; color: #d4af37; font-family: Arial, sans-serif;">Spark Business Solutions</span>
                 <span style="font-size: 12px; color: #a8a29e; margin-left: 6px;">Where Talent Meets Intelligence</span>
               </td>
               <td align="right">
@@ -1526,7 +1531,7 @@ class CandidateController:
             </tr>
           </table>
           <hr style="border: none; border-top: 1px solid #1e293b; margin: 20px 0;" />
-          <p style="color: #64748b; font-size: 11px; text-align: center; font-family: Arial, sans-serif;">ARETE Talent Intelligence Platform</p>
+          <p style="color: #64748b; font-size: 11px; text-align: center; font-family: Arial, sans-serif;">Spark Business Solutions Platform</p>
         </div>
         """
 

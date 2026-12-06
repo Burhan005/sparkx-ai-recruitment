@@ -122,7 +122,7 @@ def ensure_schema_columns():
     }
 
     new_job_cols = {
-        "company_name": "VARCHAR DEFAULT 'SparkX Technologies'",
+        "company_name": "VARCHAR DEFAULT 'Spark Business Solutions'",
         "organization_id": "VARCHAR DEFAULT 'org-sparkx-default'",
         "coding_difficulty": "VARCHAR DEFAULT 'Mid-Level'",
         "assessment_pool": "JSON DEFAULT '{}'",
@@ -143,7 +143,7 @@ def ensure_schema_columns():
 
     new_cand_cols = {
         "interview_meeting_url": "VARCHAR",
-        "company_name": "VARCHAR DEFAULT 'SparkX Technologies'",
+        "company_name": "VARCHAR DEFAULT 'Spark Business Solutions'",
         "resume_filename": "VARCHAR",
         "resume_text": "TEXT",
         "assessment_data": "JSON DEFAULT '{}'",
@@ -208,7 +208,7 @@ def ensure_schema_columns():
                 # Jobs table columns
                 job_cols = [row[1] for row in conn.execute(text("PRAGMA table_info(jobs)")).fetchall()]
                 new_job_cols = {
-                    "company_name": "VARCHAR DEFAULT 'SparkX Technologies'",
+                    "company_name": "VARCHAR DEFAULT 'Spark Business Solutions'",
                     "organization_id": "VARCHAR DEFAULT 'org-sparkx-default'",
                     "coding_difficulty": "VARCHAR DEFAULT 'Mid-Level'",
                     "assessment_pool": "JSON DEFAULT '{}'",
@@ -235,7 +235,7 @@ def ensure_schema_columns():
                 cand_cols = [row[1] for row in conn.execute(text("PRAGMA table_info(candidates)")).fetchall()]
                 new_cand_cols = {
                     "interview_meeting_url": "VARCHAR",
-                    "company_name": "VARCHAR DEFAULT 'SparkX Technologies'",
+                    "company_name": "VARCHAR DEFAULT 'Spark Business Solutions'",
                     "resume_filename": "VARCHAR",
                     "resume_text": "TEXT",
                     "assessment_data": "JSON DEFAULT '{}'",

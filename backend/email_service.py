@@ -74,7 +74,7 @@ def create_ics_calendar_event(
     ics = (
         "BEGIN:VCALENDAR\r\n"
         "VERSION:2.0\r\n"
-        "PRODID:-//SparkX AI Recruitment//Interview Scheduler//EN\r\n"
+        "PRODID:-//Spark Business Solutions//Interview Scheduler//EN\r\n"
         "CALSCALE:GREGORIAN\r\n"
         "METHOD:REQUEST\r\n"
         "BEGIN:VEVENT\r\n"
@@ -87,7 +87,7 @@ def create_ics_calendar_event(
         f"LOCATION:{location_str}\r\n"
         f"{conf_lines}"
         "STATUS:CONFIRMED\r\n"
-        f"ORGANIZER;CN=SparkX AI Recruitment:mailto:{organizer_email or 'no-reply@sparkx.ai'}\r\n"
+        f"ORGANIZER;CN=Spark Business Solutions:mailto:{organizer_email or 'sparkbusinesssolution63@gmail.com'}\r\n"
         f"ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN={candidate_name}:mailto:{candidate_email}\r\n"
         "BEGIN:VALARM\r\n"
         "TRIGGER:-PT15M\r\n"
@@ -116,7 +116,7 @@ def _dispatch_smtp_sync(
 
     user = os.environ.get("SMTP_USER", "").strip()
     password = os.environ.get("SMTP_PASSWORD", "").strip().replace(" ", "")
-    from_email = os.environ.get("SMTP_FROM_EMAIL", user or "no-reply@sparkx.ai").strip()
+    from_email = os.environ.get("SMTP_FROM_EMAIL", user or "sparkbusinesssolution63@gmail.com").strip()
     use_tls = os.environ.get("SMTP_TLS", "true").strip().lower() in ("true", "1", "yes")
 
     # If SMTP credentials are not configured, log to telemetry safely
@@ -132,7 +132,7 @@ def _dispatch_smtp_sync(
     # Build MIME Message
     msg = MIMEMultipart("mixed")
     msg["Subject"] = subject
-    msg["From"] = f"SparkX AI Recruitment <{from_email}>"
+    msg["From"] = f"Spark Business Solutions <{from_email}>"
     msg["To"] = to_email
 
     # Alternative body (text + html)

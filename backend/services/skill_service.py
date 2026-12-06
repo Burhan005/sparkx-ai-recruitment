@@ -8,7 +8,7 @@ import re
 import uuid
 from datetime import datetime
 from typing import List, Dict, Any, Optional, Tuple
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
 from sqlalchemy import or_, func
 from models.db_models import (
     SkillModel, SkillAliasModel, CandidateSkillModel,
@@ -334,43 +334,62 @@ class SkillService:
         return evidence
 
     @staticmethod
+    def _serialize_candidate_skill(cs: CandidateSkillModel) -> Dict[str, Any]:
+        """Serialize a CandidateSkillModel with eager-loaded skill and evidence."""
+        skill = cs.skill
+        evidence_items = [
+            {
+                "id": ev.id,
+                "evidence_type": ev.evidence_type,
+                "reference_id": ev.reference_id,
+                "score_contribution": ev.score_contribution,
+                "snippet": ev.snippet,
+                "created_at": ev.created_at.isoformat() if ev.created_at else None
+            }
+            for ev in cs.evidence
+        ] if cs.evidence else []
+
+        return {
+            "candidate_skill_id": cs.id,
+            "skill_id": cs.skill_id,
+            "name": skill.name if skill else "Unknown",
+            "slug": skill.slug if skill else "",
+            "category": skill.category if skill else "General Competencies",
+            "proficiency_level": cs.proficiency_level or "unspecified",
+            "years_experience": cs.years_experience or 0.0,
+            "is_verified": cs.is_verified,
+            "verified_score": cs.verified_score,
+            "verification_source": cs.verification_source,
+            "evidence_count": len(evidence_items),
+            "evidence": evidence_items
+        }
+
+    @staticmethod
     def get_candidate_skills_detailed(candidate_id: str, db: Session) -> List[Dict[str, Any]]:
         """Returns structured, detailed list of a candidate's relational skills and evidence."""
         skills_query = (
             db.query(CandidateSkillModel)
+            .options(joinedload(CandidateSkillModel.skill), selectinload(CandidateSkillModel.evidence))
             .filter(CandidateSkillModel.candidate_id == candidate_id)
             .all()
         )
-        out = []
-        for cs in skills_query:
-            skill = cs.skill
-            evidence_items = [
-                {
-                    "id": ev.id,
-                    "evidence_type": ev.evidence_type,
-                    "reference_id": ev.reference_id,
-                    "score_contribution": ev.score_contribution,
-                    "snippet": ev.snippet,
-                    "created_at": ev.created_at.isoformat() if ev.created_at else None
-                }
-                for ev in cs.evidence
-            ] if cs.evidence else []
+        return [SkillService._serialize_candidate_skill(cs) for cs in skills_query]
 
-            out.append({
-                "candidate_skill_id": cs.id,
-                "skill_id": cs.skill_id,
-                "name": skill.name if skill else "Unknown",
-                "slug": skill.slug if skill else "",
-                "category": skill.category if skill else "General Competencies",
-                "proficiency_level": cs.proficiency_level or "unspecified",
-                "years_experience": cs.years_experience or 0.0,
-                "is_verified": cs.is_verified,
-                "verified_score": cs.verified_score,
-                "verification_source": cs.verification_source,
-                "evidence_count": len(evidence_items),
-                "evidence": evidence_items
-            })
-        return out
+    @staticmethod
+    def get_candidates_skills_detailed_batch(candidate_ids: List[str], db: Session) -> Dict[str, List[Dict[str, Any]]]:
+        """Batch-loads relational skills for multiple candidates in a single query (avoids N+1)."""
+        if not candidate_ids:
+            return {}
+        skills_query = (
+            db.query(CandidateSkillModel)
+            .options(joinedload(CandidateSkillModel.skill), selectinload(CandidateSkillModel.evidence))
+            .filter(CandidateSkillModel.candidate_id.in_(candidate_ids))
+            .all()
+        )
+        grouped: Dict[str, List[Dict[str, Any]]] = {cid: [] for cid in candidate_ids}
+        for cs in skills_query:
+            grouped.setdefault(cs.candidate_id, []).append(SkillService._serialize_candidate_skill(cs))
+        return grouped
 
     @staticmethod
     def get_job_skill_requirements_detailed(job_id: str, db: Session) -> List[Dict[str, Any]]:

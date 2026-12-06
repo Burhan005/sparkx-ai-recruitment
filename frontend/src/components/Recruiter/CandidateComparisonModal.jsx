@@ -933,7 +933,7 @@ export default function CandidateComparisonModal({
         <footer className="px-6 py-4 bg-[#FDFBF7]/95 dark:bg-[#1A120E]/95 border-t border-[#E8DFD8] dark:border-[#33241C] flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-2 text-xs text-[#7C7267] dark:text-[#C4B5A5]">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            <span>Authoritative evidence-backed scoring powered by ARETE Skill Engine. Zero client-side computation.</span>
+            <span>Authoritative evidence-backed scoring powered by Spark Business Solutions Skill Engine. Zero client-side computation.</span>
           </div>
           <Button variant="secondary" size="sm" onClick={onClose}>
             Done Comparing

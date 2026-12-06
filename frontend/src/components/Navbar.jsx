@@ -84,7 +84,7 @@ export default function Navbar() {
 
   const recruiterNavItems = [
     { path: '/recruiter', label: 'Recruiter Hub', icon: Briefcase },
-    { path: '/recruiter/proctor', label: 'Integrity Telemetry', icon: ShieldAlert, badge: 'Live HUD' },
+    { path: '/recruiter/proctor', label: 'Proctor Monitor', icon: ShieldAlert, badge: 'Live' },
   ];
   const isNonTech = Boolean(activeJob && (
     /finance|account|tax|audit|cpa|controller|treasur|bookkeep/i.test(activeJob.title || '') ||
@@ -143,7 +143,7 @@ export default function Navbar() {
               <div className="shrink-0">
                 <div className="flex items-center space-x-2 whitespace-nowrap">
                   <span className="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
-                    SparkX AI
+                    Spark Business Solutions
                   </span>
                   <span className={`text-2xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border whitespace-nowrap ${
                     userRole === 'recruiter'
@@ -175,7 +175,7 @@ export default function Navbar() {
                   )}
                 </div>
                 <p className="hidden xl:block text-[11px] text-slate-500 dark:text-slate-400 font-medium tracking-tight whitespace-nowrap">
-                  Autonomous Talent Intelligence Suite
+                  Connecting Talent | Driving Success
                 </p>
               </div>
             </div>
@@ -278,10 +278,10 @@ export default function Navbar() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                            {currentUser?.name || 'SparkX User'}
+                            {currentUser?.name || 'User'}
                           </div>
                           <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                            {currentUser?.email || `${userRole}@sparkx.ai`}
+                            {currentUser?.email || `${userRole}@sparkbusinesssolutions.com`}
                           </div>
                         </div>
                       </div>

@@ -67,7 +67,7 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(
-    title="SparkX AI Recruitment API (MVC)",
+    title="Spark Business Solutions Recruitment API",
     description="Production MVC Architecture: Models (DB/Schemas), Views (Routers), Controllers (Business Logic)",
     version="2.2.0",
     lifespan=lifespan
@@ -214,7 +214,7 @@ def health_check():
     return {
         "status": "healthy",
         "architecture": "MVC (Model-View-Controller)",
-        "service": "SparkX AI Recruitment API",
+        "service": "Spark Business Solutions Recruitment API",
         "database_backend": engine.name,
         "database_status": "connected",
         "records": {

@@ -21,8 +21,8 @@ from google_meet_service import (
 router = APIRouter(prefix="/api/auth/google", tags=["Google OAuth"])
 
 @router.get("/status")
-def google_status():
-    """Check Google Meet integration status — used by frontend to show connection badge."""
+def google_status(current_user: UserModel = Depends(require_recruiter)):
+    """Check Google Meet integration status — recruiter-only."""
     status = get_connection_status()
     return status
 

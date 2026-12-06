@@ -348,7 +348,7 @@ export default function AppSidebar({
                 smoothNavigate('/');
                 navigate('/');
               }}
-              title="ARETE • Where Talent Meets Intelligence"
+              title="Spark Business Solutions • Where Talent Meets Intelligence"
             >
               <div className="relative shrink-0">
                 <AreteEmblem size={30} className="group-hover:scale-105 transition-transform duration-200" />
@@ -360,7 +360,7 @@ export default function AppSidebar({
                     className="font-serif font-black tracking-[0.2em] text-stone-900 dark:text-[#FAF7F2] text-sm uppercase group-hover:text-[#C27803] dark:group-hover:text-amber-400 transition-colors"
                     style={{ fontFamily: "'Cinzel', 'Cormorant Garamond', Georgia, serif" }}
                   >
-                    ARETE
+                    Spark Business Solutions
                   </span>
                   <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-bold tracking-wider uppercase bg-amber-500/15 dark:bg-amber-400/15 text-amber-900 dark:text-amber-300 border border-amber-500/30">
                     {userRole === 'recruiter' ? 'ENTERPRISE' : 'TALENT'}
@@ -438,7 +438,7 @@ export default function AppSidebar({
                   if (onCloseMobile) onCloseMobile();
                 }}
                 className="w-10 h-10 rounded-xl bg-amber-50/70 dark:bg-[#241A14] hover:bg-amber-100/70 dark:hover:bg-[#302118] text-amber-950 dark:text-amber-200 border border-amber-200/80 dark:border-amber-800/40 hover:border-amber-400 dark:hover:border-amber-600/70 flex items-center justify-center transition shadow-2xs active:scale-[0.98] cursor-pointer"
-                aria-label="ARETE Copilot"
+                aria-label="Spark Business Solutions Copilot"
               >
                 <Sparkles className="w-4 h-4 text-[#C27803] dark:text-amber-400 group-hover:scale-110 transition-transform" />
               </button>
@@ -448,7 +448,7 @@ export default function AppSidebar({
                 className="absolute left-[calc(100%+10px)] top-1/2 -translate-y-1/2 z-50 pointer-events-none opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150"
               >
                 <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#1C130E] dark:bg-[#281D17] text-white dark:text-[#F3ECE6] text-xs font-medium shadow-xl border border-[#38261B] dark:border-[#423126] whitespace-nowrap">
-                  <span>ARETE Copilot</span>
+                  <span>Spark Business Solutions Copilot</span>
                   <kbd className="px-1 py-0.5 text-[9px] font-mono text-amber-300 bg-amber-950/60 rounded border border-amber-800/60">
                     {formatShortcut('J')}
                   </kbd>
@@ -485,7 +485,7 @@ export default function AppSidebar({
                 if (onCloseMobile) onCloseMobile();
               }}
               className="flex items-center justify-between px-2.5 py-2 rounded-xl bg-amber-50/70 dark:bg-[#221711] text-amber-950 dark:text-amber-200 hover:text-[#1C130E] dark:hover:text-amber-100 border border-amber-200/80 dark:border-amber-800/40 hover:border-amber-400 dark:hover:border-amber-600/70 shadow-2xs hover:shadow-xs transition-all text-xs group cursor-pointer"
-              title={`ARETE Intelligence Copilot (${formatShortcut('J')})`}
+              title={`Spark Business Solutions Intelligence Copilot (${formatShortcut('J')})`}
             >
               <div className="flex items-center gap-1.5 min-w-0">
                 <Sparkles className="w-3.5 h-3.5 text-[#C27803] dark:text-amber-400 group-hover:scale-110 transition-transform shrink-0" />
@@ -900,10 +900,10 @@ export default function AppSidebar({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold text-[#1C130E] dark:text-[#FAF6F2] truncate leading-tight">
-                    {currentUser?.name || (userRole === 'recruiter' ? 'ARETE Admin' : 'Candidate')}
+                    {currentUser?.name || (userRole === 'recruiter' ? 'Spark Business Solutions Admin' : 'Candidate')}
                   </div>
                   <div className="text-[10px] text-stone-500 dark:text-stone-400 truncate font-mono pt-0.5">
-                    {currentUser?.email || (userRole === 'recruiter' ? 'admin@arete.ai' : 'candidate@arete.ai')}
+                    {currentUser?.email || (userRole === 'recruiter' ? 'sparkbusinesssolution63@gmail.com' : 'candidate@sparkbusinesssolutions.com')}
                   </div>
                 </div>
               </div>
@@ -911,7 +911,7 @@ export default function AppSidebar({
               <button
                 type="button"
                 onClick={() => (requestLogout ? requestLogout(navigate) : logout(navigate))}
-                title="Sign out of ARETE session"
+                title="Sign out of Spark Business Solutions session"
                 className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition shrink-0 active:scale-[0.97] cursor-pointer ml-1"
                 aria-label="Sign out"
               >
@@ -925,7 +925,7 @@ export default function AppSidebar({
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 SOC-2 TYPE II • VERIFIED
               </span>
-              <span className="font-semibold text-stone-500 dark:text-stone-400">ARETE OS v3.0</span>
+              <span className="font-semibold text-stone-500 dark:text-stone-400">Spark Business Solutions OS v3.0</span>
             </div>
           </>
         )}

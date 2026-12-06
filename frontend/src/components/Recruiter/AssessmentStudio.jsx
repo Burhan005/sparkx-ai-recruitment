@@ -447,7 +447,7 @@ export default function AssessmentStudio({ defaultTab = 'assessment' }) {
               Assessment & Interview Studio
             </h1>
             <p className="text-xs sm:text-sm text-[#7A6B5D] dark:text-[#A89A8D] max-w-2xl">
-              ARETE analyzes the actual job requirements and generates a role-appropriate evaluation. Review, customize, and publish what candidates will receive.
+              Spark Business Solutions analyzes the actual job requirements and generates a role-appropriate evaluation. Review, customize, and publish what candidates will receive.
             </p>
           </div>
 
@@ -553,7 +553,7 @@ export default function AssessmentStudio({ defaultTab = 'assessment' }) {
           <Loader2 className="w-8 h-8 text-[#F59E0B] animate-spin" />
           <div>
             <p className="font-semibold text-[#2E2017] dark:text-[#FDFBF7] text-sm">Analyzing job requirements…</p>
-            <p className="text-xs text-[#7A6B5D] mt-1">ARETE is reading the actual job data to determine the appropriate evaluation methods for this role.</p>
+            <p className="text-xs text-[#7A6B5D] mt-1">Spark Business Solutions is reading the actual job data to determine the appropriate evaluation methods for this role.</p>
           </div>
         </div>
       )}
@@ -681,7 +681,7 @@ export default function AssessmentStudio({ defaultTab = 'assessment' }) {
                         {q.is_recruiter_custom ? (
                           <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">Recruiter Custom</span>
                         ) : (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-medium text-[#A89A8D]">ARETE AI</span>
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-medium text-[#A89A8D]">Spark Business Solutions AI</span>
                         )}
                       </div>
                       <button

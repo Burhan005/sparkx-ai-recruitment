@@ -753,14 +753,14 @@ export default function CodeAssessment() {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Company:</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{activeJob?.companyName || 'ARETE'}</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">{activeJob?.companyName || 'Spark Business Solutions'}</span>
               </div>
             </div>
 
             <div className="p-3 rounded-lg bg-brand-50/50 dark:bg-brand-950/30 border border-brand-200/50 dark:border-brand-900/30 text-xs text-slate-600 dark:text-slate-300 flex items-start space-x-2">
               <Sparkles className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
               <span>
-                Our hiring committee is reviewing your application alongside interview telemetry and assessment benchmarks. You will be notified regarding next steps.
+                Our hiring committee is reviewing your application alongside interview and assessment results. You will be notified regarding next steps.
               </span>
             </div>
           </div>
@@ -835,7 +835,7 @@ export default function CodeAssessment() {
             Your application for <strong>{activeJob?.title || 'this position'}</strong> has been received and is currently in the recruiter screening pipeline.
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Per company recruitment protocol, the 4-Pillar Assessment is locked until the recruiter reviews your application and schedules your evaluation slot.
+            The 4-Pillar Assessment is locked until the recruiter reviews your application and schedules your evaluation slot.
           </p>
         </div>
 
@@ -960,7 +960,7 @@ export default function CodeAssessment() {
                 {isTechRole ? 'Autonomous Technical Evaluation' : 'Autonomous Professional Evaluation'}
               </span>
               <span className="text-stone-400">•</span>
-              <span className="text-xs font-semibold text-stone-700 dark:text-stone-300">{activeJob?.companyName || 'ARETE'}</span>
+              <span className="text-xs font-semibold text-stone-700 dark:text-stone-300">{activeJob?.companyName || 'Spark Business Solutions'}</span>
               <span className="text-stone-400">•</span>
               <span className="text-xs text-stone-500">{activeJob?.department || 'Engineering & Product'}</span>
             </div>
@@ -1008,7 +1008,7 @@ export default function CodeAssessment() {
               <div className="p-3.5 rounded-xl bg-stone-50/80 dark:bg-[#14110F] border border-[#E8E4DF] dark:border-[#2A2520]">
                 <div className="flex items-center space-x-1.5 text-amber-600 dark:text-amber-400 mb-1">
                   <Sparkles className="w-4 h-4" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">Telemetry</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">Execution Stats</span>
                 </div>
                 <div className="text-base font-bold text-stone-900 dark:text-stone-100">AI Scoring</div>
                 <div className="text-xs text-stone-400">Domain-weighted</div>
@@ -1168,7 +1168,7 @@ export default function CodeAssessment() {
             <span className="text-stone-300 dark:text-stone-700">•</span>
             <span className="text-xs font-semibold text-stone-700 dark:text-stone-300">{activeJob?.title || (isTechRole ? 'Software Engineering' : 'Professional Evaluation')}</span>
             <span className="text-stone-300 dark:text-stone-700">•</span>
-            <span className="text-xs text-stone-400 font-medium">{activeJob?.companyName || 'ARETE'}</span>
+            <span className="text-xs text-stone-400 font-medium">{activeJob?.companyName || 'Spark Business Solutions'}</span>
           </div>
           <h2 className="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100 mt-0.5 font-display">
             {isTechRole ? '4-Pillar Engineering Evaluation' : '4-Pillar Professional Evaluation'}
@@ -1557,7 +1557,7 @@ export default function CodeAssessment() {
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-400 border-b border-slate-200 dark:border-white/[0.06] pb-2">
                     <div className="flex items-center space-x-1.5">
                       <Terminal className="w-3.5 h-3.5 text-brand-400" />
-                      <span>Deliverable Validation Telemetry</span>
+                      <span>Validation Results</span>
                     </div>
                     {handsOnResults && (
                       <span className="text-emerald-500 font-bold text-[11px] flex items-center space-x-1">
@@ -1718,12 +1718,12 @@ export default function CodeAssessment() {
                   </div>
                 </div>
 
-                {/* Diagnostic Telemetry */}
+                {/* Execution Details */}
                 <div className="glass-card rounded-3xl border border-slate-200 dark:border-white/[0.08] p-4 space-y-2 shadow-sm">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-400 border-b border-slate-200 dark:border-white/[0.06] pb-2">
                     <div className="flex items-center space-x-1.5">
                       <Terminal className="w-3.5 h-3.5 text-brand-400" />
-                      <span>Diagnostic Telemetry</span>
+                      <span>Execution Details</span>
                     </div>
                     {troubleResults && (
                       <span className="text-emerald-500 font-bold text-[11px] flex items-center space-x-1">

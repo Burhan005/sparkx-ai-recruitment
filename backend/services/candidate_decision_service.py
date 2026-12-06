@@ -1,5 +1,5 @@
 """
-(C) SparkX AI Recruitment Platform
+(C) Spark Business Solutions Platform
 Phase 4E.9 — Authoritative Candidate Decision Service
 
 Orchestrates evidence-backed recruiter hiring decisions using persisted candidate evidence,

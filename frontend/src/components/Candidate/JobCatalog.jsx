@@ -368,7 +368,7 @@ export default function JobCatalog() {
                           <span className="text-stone-400">•</span>
                           <span className="text-[11px] font-semibold text-stone-500 dark:text-stone-400 flex items-center space-x-1">
                             <Building2 className="w-3 h-3 text-stone-400" />
-                            <span>{job.companyName || 'SparkX Technologies'}</span>
+                            <span>{job.companyName || 'Spark Business Solutions'}</span>
                           </span>
                         </div>
                         <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100 mt-0.5 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">

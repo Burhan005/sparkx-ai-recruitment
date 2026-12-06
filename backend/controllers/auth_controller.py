@@ -172,7 +172,7 @@ class AuthController:
                 org_id = org_record.id
             else:
                 org_id = "org-sparkx-default"
-                ensure_organization(db, org_id=org_id, name="SparkX Technologies", slug="sparkx-default")
+                ensure_organization(db, org_id=org_id, name="Spark Business Solutions", slug="sparkx-default")
         else:
             ensure_organization(db, org_id=org_id)
 
@@ -388,7 +388,7 @@ class AuthController:
           </div>
           <p style="color: #94a3b8; font-size: 12px;">This code is valid for <strong>15 minutes</strong>. If you did not request this, you can safely ignore this email.</p>
           <hr style="border: none; border-top: 1px solid #334155; margin: 20px 0;" />
-          <p style="color: #64748b; font-size: 11px;">SparkX AI Recruitment Intelligence Platform</p>
+          <p style="color: #64748b; font-size: 11px;">Spark Business Solutions Intelligence Platform</p>
         </div>
         """
 

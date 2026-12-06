@@ -80,7 +80,7 @@ export default function InterviewEvidenceTab({ candidate, onScheduleInterview })
               {candidate.integrity_risk || candidate.integrityRisk || 'Low'}
             </span>
           </div>
-          <span className="text-[10px] text-[#7C7267] dark:text-[#C4B5A5]">Proctoring telemetry</span>
+          <span className="text-[10px] text-[#7C7267] dark:text-[#C4B5A5]">Proctoring status</span>
         </Card>
       </div>
 
@@ -215,7 +215,7 @@ export default function InterviewEvidenceTab({ candidate, onScheduleInterview })
                     {msg.speaker === 'ai' ? (
                       <>
                         <Bot className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                        <span className="text-amber-700 dark:text-amber-400 font-semibold">ARETE AI Interviewer</span>
+                        <span className="text-amber-700 dark:text-amber-400 font-semibold">Spark Business Solutions AI Interviewer</span>
                       </>
                     ) : (
                       <>

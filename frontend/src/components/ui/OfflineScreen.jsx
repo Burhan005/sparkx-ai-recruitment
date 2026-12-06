@@ -8,7 +8,7 @@ import { WifiOff, ServerCrash, RefreshCw, Terminal, Database, CheckCircle2 } fro
  * 1. Client-side network disconnect (navigator.onLine === false)
  * 2. Backend API server unreachable (navigator.onLine === true, API error)
  * 
- * Supports both light and dark themes using ARETE warm stone & espresso tokens.
+ * Supports both light and dark themes using Spark Business Solutions warm stone & espresso tokens.
  */
 export default function OfflineScreen({ error = null, onRetry }) {
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
@@ -78,8 +78,8 @@ export default function OfflineScreen({ error = null, onRetry }) {
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-md mx-auto leading-relaxed">
             {isNetworkOffline
-              ? 'Your device appears to be offline. Reconnect your network to resume using ARETE.'
-              : 'The ARETE backend service is currently not responding. All recruitment data is loaded directly from the database ledger without synthetic placeholders.'}
+              ? 'Your device appears to be offline. Reconnect your network to resume using Spark Business Solutions.'
+              : 'The Spark Business Solutions backend service is currently not responding. Please make sure the API server and database are running.'}
           </p>
         </div>
 

@@ -101,10 +101,10 @@ export default function CompetencyRadar({ candidate, job }) {
         evaluated: rawIntegrity !== null && rawIntegrity !== undefined,
         score: rawIntegrity !== null && rawIntegrity !== undefined ? Math.min(100, Math.max(0, Number(rawIntegrity))) : 0,
         benchmark: 90,
-        description: 'Proctor telemetry confidence, environment security, and operational consistency',
+        description: 'Proctoring score, session focus, and integrity checks',
         evidence: rawIntegrity !== null && rawIntegrity !== undefined
           ? `${Number(rawIntegrity)}% integrity verification index`
-          : 'Pending Evaluation — Proctoring telemetry unevaluated'
+          : 'Pending Evaluation — Proctoring not yet evaluated'
       },
     ];
   }, [candidate]);
@@ -514,7 +514,7 @@ export default function CompetencyRadar({ candidate, job }) {
                 <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                   <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
                     <Sparkles className="w-3.5 h-3.5 text-brand-500" />
-                    <span>Real-Time Grounding Telemetry</span>
+                    <span>Live Evaluation Details</span>
                   </span>
                   <span className="font-mono font-bold text-brand-600 dark:text-brand-400">
                     {avgScore !== null ? `${avgScore}% Avg` : 'Pending Evaluation'}

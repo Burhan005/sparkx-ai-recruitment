@@ -223,7 +223,7 @@ export default function CommandMenu({ isOpen, onClose, onOpenAIConfig }) {
         ref={containerRef}
         role="dialog"
         aria-modal="true"
-        aria-label="ARETE Command Menu"
+        aria-label="Spark Business Solutions Command Menu"
         className="relative w-full max-w-xl bg-[#FDFBF7] dark:bg-[#201814] border border-[#E8DFD8] dark:border-[#3D2C22] rounded-2xl shadow-depth-elevated overflow-hidden z-10 animate-modal-enter"
       >
         {/* Subtle gold hairline accent */}
@@ -321,7 +321,7 @@ export default function CommandMenu({ isOpen, onClose, onOpenAIConfig }) {
           </div>
           <div className="flex items-center gap-1.5">
             <Command className="w-3 h-3 text-brand-600 dark:text-amber-400" />
-            <span className="font-serif font-bold text-stone-700 dark:text-[#EDE8E3]">ARETE Command OS</span>
+            <span className="font-serif font-bold text-stone-700 dark:text-[#EDE8E3]">Spark Business Solutions Command OS</span>
           </div>
         </div>
       </div>

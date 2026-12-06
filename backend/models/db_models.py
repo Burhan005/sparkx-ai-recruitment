@@ -38,7 +38,7 @@ class JobModel(Base):
 
     id = Column(String, primary_key=True, index=True)
     title = Column(String, nullable=False, index=True)
-    company_name = Column(String, default="SparkX Technologies")
+    company_name = Column(String, default="Spark Business Solutions")
     organization_id = Column(String, ForeignKey("organizations.id", ondelete="SET NULL"), default="org-sparkx-default", nullable=True, index=True)
     department = Column(String, nullable=False)
     location = Column(String, default="Remote")
@@ -89,7 +89,7 @@ class CandidateModel(Base):
     id = Column(String, primary_key=True, index=True)
     user_id = Column(String, ForeignKey("users.id"), nullable=True, index=True)
     job_id = Column(String, ForeignKey("jobs.id"), nullable=False)
-    company_name = Column(String, default="SparkX Technologies")
+    company_name = Column(String, default="Spark Business Solutions")
     organization_id = Column(String, ForeignKey("organizations.id", ondelete="SET NULL"), default="org-sparkx-default", nullable=True, index=True)
     name = Column(String, nullable=False, index=True)
     email = Column(String, nullable=False, index=True)

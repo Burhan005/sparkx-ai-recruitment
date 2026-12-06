@@ -161,7 +161,7 @@ export default function CandidateScheduleModal({
                 {isReschedule ? 'Reschedule AI Interview' : 'Self-Schedule AI Interview'}
               </h2>
               <p className="text-xs text-stone-500 dark:text-stone-400">
-                {application.jobTitle} • {application.companyName || 'SparkX Technologies'}
+                {application.jobTitle} • {application.companyName || 'Spark Business Solutions'}
               </p>
             </div>
           </div>

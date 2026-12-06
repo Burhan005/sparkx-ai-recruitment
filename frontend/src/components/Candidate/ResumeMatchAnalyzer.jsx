@@ -106,7 +106,7 @@ export default function ResumeMatchAnalyzer() {
       label: job.title,
       badge: job.department || 'Active',
       icon: Briefcase,
-      description: `${job.company_name || 'SparkX Technologies'} • ${job.location || 'Remote'} • ${job.min_experience_years || 2}+ yrs exp • ${job.required_skills?.length || 0} skills`
+      description: `${job.company_name || 'Spark Business Solutions'} • ${job.location || 'Remote'} • ${job.min_experience_years || 2}+ yrs exp • ${job.required_skills?.length || 0} skills`
     }));
   }, [jobs]);
 
@@ -287,10 +287,10 @@ export default function ResumeMatchAnalyzer() {
               <div className="flex items-center gap-2 mb-1">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                   <Target className="w-3.5 h-3.5" />
-                  ARETE Talent Intelligence
+                  Spark Business Solutions Talent Intelligence
                 </span>
                 <span className="text-xs text-stone-600 dark:text-[#B5A193] font-mono">
-                  ARETE Engine v4.8
+                  Spark Business Solutions Engine v4.8
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-[#F5EBE1]">
@@ -527,7 +527,7 @@ export default function ResumeMatchAnalyzer() {
                       {selectedJob.title}
                     </h3>
                     <p className="text-xs text-stone-700 dark:text-[#C4B2A5]">
-                      {selectedJob.company_name || 'SparkX Technologies'} • {selectedJob.department} • {selectedJob.location || 'Remote'}
+                      {selectedJob.company_name || 'Spark Business Solutions'} • {selectedJob.department} • {selectedJob.location || 'Remote'}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
@@ -1232,7 +1232,7 @@ export default function ResumeMatchAnalyzer() {
 
             <div className="text-xs text-stone-700 dark:text-[#C4B2A5] space-y-3 leading-relaxed">
               <p>
-                SparkX employs a transparent, verifiable mathematical formula rather than opaque generative AI estimations:
+                Spark Business Solutions employs a transparent, verifiable mathematical formula rather than opaque generative AI estimations:
               </p>
               <ul className="space-y-2">
                 <li className="p-2.5 rounded-lg bg-stone-50 dark:bg-[#201814] border border-stone-200 dark:border-[#382A20]">

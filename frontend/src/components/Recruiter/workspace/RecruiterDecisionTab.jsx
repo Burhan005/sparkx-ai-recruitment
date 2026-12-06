@@ -261,7 +261,7 @@ export default function RecruiterDecisionTab({
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-stone-100 dark:bg-[#231F1B] text-stone-600 dark:text-stone-300 border border-[#E5E0DA] dark:border-[#2A2520]">
-              Hiring Decision Protocol
+              Hiring Decision
             </span>
             <span className="text-xs text-stone-400">•</span>
             <span className="text-xs font-medium text-stone-500 dark:text-stone-400 truncate">
@@ -330,7 +330,7 @@ export default function RecruiterDecisionTab({
       {loadingContext ? (
         <div className="p-12 rounded-2xl bg-stone-50 dark:bg-[#1A1714] border border-[#E5E0DA] dark:border-[#2A2520] flex flex-col items-center justify-center space-y-3">
           <Loader2 className="w-6 h-6 animate-spin text-brand-600" />
-          <span className="text-xs text-stone-500">Aggregating authoritative scorecard and assessment evidence...</span>
+          <span className="text-xs text-stone-500">Loading scorecard and assessment results...</span>
         </div>
       ) : contextError ? (
         <div className="p-6 rounded-2xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900 text-xs text-rose-700 dark:text-rose-300 space-y-2">
@@ -344,13 +344,13 @@ export default function RecruiterDecisionTab({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           
-          {/* Pillar 1: Overall Authoritative Fit & Coverage */}
+          {/* Pillar 1: Overall Overall Fit & Coverage */}
           <div className="p-5 rounded-2xl bg-[#FDFCFA] dark:bg-[#1A1714] border border-[#E5E0DA] dark:border-[#2A2520] shadow-sm flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-[#2A2520]">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 font-bold flex items-center gap-1.5">
                   <Award className="w-3.5 h-3.5 text-brand-600" />
-                  <span>Authoritative Fit</span>
+                  <span>Overall Fit</span>
                 </span>
                 <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${tierPillConfig.bg}`}>
                   {tierPillConfig.label}
@@ -507,7 +507,7 @@ export default function RecruiterDecisionTab({
             </div>
             <div>
               <h4 className="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5 font-display">
-                <span>ARETE Recruiter Decision Assistant</span>
+                <span>Spark Business Solutions Recruiter Decision Assistant</span>
                 <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/20 uppercase font-semibold">Live Evidence</span>
               </h4>
               <p className="text-[11px] text-stone-500 dark:text-stone-400">
@@ -566,7 +566,7 @@ export default function RecruiterDecisionTab({
                   Terminal Decision Recorded: <span className="capitalize">{wf.hiringDecision}</span>
                 </h4>
                 <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
-                  Under ARETE Governance, terminal decisions (Selected / Rejected) cannot be overwritten through standard decision controls to prevent unintended regression of completed applications.
+                  Under Spark Business Solutions Governance, terminal decisions (Selected / Rejected) cannot be overwritten through standard decision controls to prevent unintended regression of completed applications.
                 </p>
               </div>
             </div>
@@ -726,7 +726,7 @@ export default function RecruiterDecisionTab({
                       type="text"
                       value={rejectionReason}
                       onChange={(e) => setRejectionReason(e.target.value)}
-                      placeholder="Brief justification recorded in compliance audit ledger..."
+                      placeholder="Brief justification recorded in decision history..."
                       className="w-full px-3 py-2 text-xs rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
@@ -767,7 +767,7 @@ export default function RecruiterDecisionTab({
                 className="w-full p-3.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-xs text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
               <p className="text-[10px] text-stone-400">
-                Note is authored by the recruiter and recorded into the candidate's immutable state audit ledger.
+                Note is saved by the recruiter and added to the candidate decision history.
               </p>
             </div>
 
@@ -803,7 +803,7 @@ export default function RecruiterDecisionTab({
         <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-[#2A2520]">
           <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
             <History className="w-4 h-4 text-brand-600" />
-            <span>Decision Audit History Ledger</span>
+            <span>Decision History</span>
           </h4>
           <span className="text-[11px] font-mono text-stone-400">
             {decisionHistory.length} Recorded Transition(s)
@@ -913,7 +913,7 @@ export default function RecruiterDecisionTab({
                 <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 space-y-1 text-[11px]">
                   <div className="font-bold flex items-center gap-1.5">
                     <Lock className="w-3.5 h-3.5" />
-                    <span>Terminal Decision Governance Warning</span>
+                    <span>Final Decision Lock</span>
                   </div>
                   <p>
                     Recording <strong>{selectedDecision.toUpperCase()}</strong> finalizes the application and completes the hiring stage. Standard edits will be locked. Subsequent changes will strictly require authorized reopening.

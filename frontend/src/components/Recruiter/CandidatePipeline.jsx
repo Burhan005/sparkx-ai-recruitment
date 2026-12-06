@@ -197,17 +197,20 @@ export default function CandidatePipeline() {
     return () => window.removeEventListener('click', handleOutsideClick);
   }, []);
 
+  const candidateById = useMemo(() => new Map(candidates.map(c => [String(c.id), c])), [candidates]);
+  const jobById = useMemo(() => new Map(jobs.map(j => [String(j.id), j])), [jobs]);
+
   const comparisonJobId = useMemo(() => {
     if (selectedForComparison.length === 0) return null;
-    const firstCand = candidates.find(c => String(c.id) === String(selectedForComparison[0]));
+    const firstCand = candidateById.get(String(selectedForComparison[0]));
     return firstCand ? (firstCand.jobId || firstCand.job_id) : (selectedJobFilter !== 'ALL' ? selectedJobFilter : null);
-  }, [selectedForComparison, candidates, selectedJobFilter]);
+  }, [selectedForComparison, candidateById, selectedJobFilter]);
 
   const comparisonJobTitle = useMemo(() => {
     if (!comparisonJobId) return 'Selected Job Role';
-    const j = jobs.find(job => String(job.id) === String(comparisonJobId));
+    const j = jobById.get(String(comparisonJobId));
     return j ? j.title : 'Selected Job Role';
-  }, [comparisonJobId, jobs]);
+  }, [comparisonJobId, jobById]);
 
   const toggleCandidateSelection = (cand, e) => {
     if (e) {
@@ -1421,7 +1424,7 @@ export default function CandidatePipeline() {
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5 mt-1">
                         {selectedCandidateIds.slice(0, 5).map(cid => {
-                          const c = candidates.find(cand => String(cand.id) === String(cid));
+                          const c = candidateById.get(String(cid));
                           return (
                             <span key={cid} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FAF8F5] dark:bg-[#201814] border border-[#E8DFD8] dark:border-[#3D2C22] text-[#1C130E] dark:text-[#FAF6F0] shadow-2xs">
                               <span className="truncate max-w-[100px]">{c?.name || cid}</span>
@@ -1536,7 +1539,7 @@ export default function CandidatePipeline() {
                       {/* Selected candidate chips */}
                       <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                         {selectedForComparison.map((candId) => {
-                          const cand = candidates.find(c => String(c.id) === String(candId));
+                          const cand = candidateById.get(String(candId));
                           const candName = cand?.name || `Candidate #${candId}`;
                           return (
                             <span

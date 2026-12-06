@@ -148,7 +148,7 @@ export default function AskSparkxDrawer({
             {
               id: 'init-0',
               sender: 'ai',
-              text: `Hello ${currentUser?.name || ''}! I am **ARETE Copilot**, your AI career advisor. Ask me about the status of your applications, interview preparation points, or role requirements.`,
+              text: `Hello ${currentUser?.name || ''}! I am **Spark Business Solutions Copilot**, your AI career advisor. Ask me about the status of your applications, interview preparation points, or role requirements.`,
               facts: [
                 `Logged in as: ${currentUser?.name || 'Candidate'} (${currentUser?.email || ''})`,
                 `Active Applications: ${myApplications?.length || 0}`
@@ -162,10 +162,10 @@ export default function AskSparkxDrawer({
               sender: 'ai',
               text: candName
                 ? `Hello! I have active context loaded for **${candName}** (${contextCandidate.jobTitle || 'Candidate'}). Ask me to analyze their skills, summarize assessment code, evaluate interview responses, or check for hiring flags.`
-                : `Hello! I am **ARETE Copilot**, your talent intelligence copilot. I am connected directly to your pipeline (${candidates.length} candidates, ${jobs.length} open roles). Ask me about candidate status, pipeline bottlenecks, skill gaps, or role matching.`,
+                : `Hello! I am **Spark Business Solutions Copilot**, your talent intelligence copilot. I am connected directly to your pipeline (${candidates.length} candidates, ${jobs.length} open roles). Ask me about candidate status, pipeline bottlenecks, skill gaps, or role matching.`,
               facts: [
                 `Live pipeline records: ${candidates.length} candidates, ${jobs.length} open roles.`,
-                candName ? `Loaded candidate dossier: ${candName} (ID: ${contextCandidate.id})` : 'Global recruiter scope active.'
+                candName ? `Loaded candidate profile: ${candName} (ID: ${contextCandidate.id})` : 'Global recruiter scope active.'
               ]
             }
           ]);
@@ -216,10 +216,10 @@ export default function AskSparkxDrawer({
           {
             id: `ai-${Date.now()}`,
             sender: 'ai',
-            text: 'Hello! I am **ARETE AI**, your talent intelligence and decision copilot. How can I help you today?',
+            text: 'Hello! I am **Spark Business Solutions AI**, your talent intelligence and decision copilot. How can I help you today?',
             databaseFacts: [],
             metrics: [],
-            aiInterpretation: 'I can help you review candidate dossiers, detect skill gaps, analyze coding submissions, or explain evidence-based hiring decisions. Feel free to ask about any candidate or job requisition!',
+            aiInterpretation: 'I can help you review candidate profiles, detect skill gaps, analyze coding submissions, or explain evidence-based hiring decisions. Feel free to ask about any candidate or job requisition!',
             uncertainty: ''
           }
         ]);
@@ -237,7 +237,7 @@ export default function AskSparkxDrawer({
           {
             id: `ai-${Date.now()}`,
             sender: 'ai',
-            text: 'I am the **ARETE Decision Intelligence Copilot**, powered by authoritative database grounding and multi-modal evidence synthesis.',
+            text: 'I am the **Spark Business Solutions Copilot**, connected to your live recruitment database to help you review candidates, jobs, and assessments.',
             databaseFacts: [],
             metrics: [],
             aiInterpretation: 'Here is what I can do for you:\n• Candidate Deep-Dives: "Tell me about Ada" or "What are her skill gaps?"\n• Evidence Explanations: "Why is this candidate rated a Strong Fit?"\n• Skill Alignment: "Which applicants satisfy all must-have competencies?"\n• Integrity Checks: "Are there any high-risk proctor flags?"\n• Decision Briefings: "Summarize this candidate\'s verified strengths and gaps."',
@@ -279,7 +279,7 @@ export default function AskSparkxDrawer({
             {
               id: `ai-${Date.now()}`,
               sender: 'ai',
-              text: 'For candidate privacy, compliance, and equal opportunity governance, applicant access is strictly scoped to your own application files and public role listings.',
+              text: 'For candidate privacy, compliance, and privacy and compliance, applicant access is strictly scoped to your own application files and public role listings.',
               databaseFacts: [
                 `Active User: ${currentUser?.name || 'Candidate'} (${currentUser?.email || ''})`,
                 `Role: Candidate Portal (RBAC Protected)`
@@ -688,7 +688,7 @@ export default function AskSparkxDrawer({
             ? `Candidate may possess unlisted experience in ${missingSkills.join(', ')} that was not detected during resume keyword normalization.`
             : 'All primary role requirements satisfied based on submitted candidate profile and evaluation data.'
         );
-        aiResponse.text = `Dossier & Evidence Breakdown for **${cand.name}**:`;
+        aiResponse.text = `Profile & Assessment Summary for **${cand.name}**:`;
       }
 
       // ── INTENT D: Skill Specific Search ──
@@ -741,7 +741,7 @@ export default function AskSparkxDrawer({
         aiResponse.databaseFacts = [];
         aiResponse.metrics = [];
         if (userRole === 'candidate') {
-          aiResponse.aiInterpretation = `I am your ARETE career advisor. You can ask me about the status of your submitted applications (${myApplications?.length || 0} active), how to prepare for upcoming technical or AI interviews, or explore requirements for open positions in the job catalog.`;
+          aiResponse.aiInterpretation = `I am your Spark Business Solutions career advisor. You can ask me about the status of your submitted applications (${myApplications?.length || 0} active), how to prepare for upcoming technical or AI interviews, or explore requirements for open positions in the job catalog.`;
         } else {
           aiResponse.aiInterpretation = `I analyzed your query against the recruitment database (${candidates.length} candidates, ${jobs.length} jobs). You can ask me to evaluate specific candidates (e.g. "Tell me about ${candidates[0]?.name || 'a candidate'}"), check candidate skill gaps, review pending action items, or inspect pipeline bottlenecks.`;
         }
@@ -795,7 +795,7 @@ export default function AskSparkxDrawer({
       <div 
         role="dialog"
         aria-modal="true"
-        aria-label="ARETE Decision Intelligence Copilot"
+        aria-label="Spark Business Solutions Decision Intelligence Copilot"
         className="relative w-full max-w-xl bg-[#FDFBF7] dark:bg-[#161311] border-l border-[#E8E4DF] dark:border-[#2A2520] shadow-depth-elevated flex flex-col z-10 animate-slide-in"
       >
         {/* Drawer Header */}
@@ -806,7 +806,7 @@ export default function AskSparkxDrawer({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold text-stone-900 dark:text-stone-100 font-display">ARETE Copilot</h2>
+                <h2 className="text-sm font-bold text-stone-900 dark:text-stone-100 font-display">Spark Business Solutions Copilot</h2>
                 <span className="text-[10px] font-semibold font-mono px-2 py-0.5 rounded-md bg-stone-100 dark:bg-[#24201D] text-stone-700 dark:text-stone-300 border border-[#E8E4DF] dark:border-[#36302A]">
                   {userRole === 'candidate' ? 'Career Assistant' : 'Recruiter AI'}
                 </span>
@@ -823,7 +823,7 @@ export default function AskSparkxDrawer({
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-[#24201D] transition"
-            aria-label="Close ARETE Copilot drawer"
+            aria-label="Close Spark Business Solutions Copilot drawer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -980,7 +980,7 @@ export default function AskSparkxDrawer({
                     <div className="p-3 rounded-xl bg-stone-100/80 dark:bg-[#201C18] border border-[#E8E4DF] dark:border-[#2A2520] space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500">
-                          Authoritative Scorecard
+                          Evaluation Scorecard
                         </span>
                         <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                           {msg.authoritativeScore}% Fit • {String(msg.fitTier || '').replace('_', ' ')}
@@ -1216,7 +1216,7 @@ export default function AskSparkxDrawer({
                                       processQuery(prompt);
                                     }}
                                     className="px-2 py-1 rounded-md text-[10px] font-mono font-bold bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-900/50 hover:bg-brand-100 hover:scale-105 transition flex items-center gap-1 shadow-subtle"
-                                    title={`Drill down into ${cand.candidate_name}'s evidence dossier`}
+                                    title={`Drill down into ${cand.candidate_name}'s profile`}
                                   >
                                     <span>Inspect</span>
                                     <ArrowRight className="w-2.5 h-2.5" />
@@ -1297,7 +1297,7 @@ export default function AskSparkxDrawer({
           {isProcessing && (
             <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400 p-2.5 bg-stone-50 dark:bg-[#14110F] border border-[#E8E4DF] dark:border-[#2A2520] rounded-lg max-w-[220px]">
               <Sparkles className="w-3.5 h-3.5 animate-spin text-brand-500" />
-              <span>Querying database ledger...</span>
+              <span>Searching database...</span>
             </div>
           )}
         </div>
@@ -1333,7 +1333,7 @@ export default function AskSparkxDrawer({
             onChange={e => setQuery(e.target.value)}
             placeholder={contextCandidate ? `Ask about ${contextCandidate.name}...` : "Ask about candidates, jobs, or pipeline status..."}
             className="flex-1 px-3.5 py-2 bg-stone-50 dark:bg-[#14110F] border border-[#E8E4DF] dark:border-[#2A2520] rounded-lg text-xs sm:text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
-            aria-label="ARETE Copilot prompt input"
+            aria-label="Spark Business Solutions Copilot prompt input"
           />
           <button
             type="submit"

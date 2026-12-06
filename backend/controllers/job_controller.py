@@ -143,12 +143,12 @@ class JobController:
         final_assessment = payload.coding_assessment or {"is_coding": is_coding, "domain_category": domain_cat}
 
         org = organization_id or getattr(payload, "organization_id", None) or "org-sparkx-default"
-        ensure_organization(db, org, name=payload.company_name or "SparkX Technologies")
+        ensure_organization(db, org, name=payload.company_name or "Spark Business Solutions")
 
         new_job = JobModel(
             id=job_id,
             title=payload.title,
-            company_name=payload.company_name or "SparkX Technologies",
+            company_name=payload.company_name or "Spark Business Solutions",
             organization_id=org,
             department=payload.department,
             location=payload.location,
